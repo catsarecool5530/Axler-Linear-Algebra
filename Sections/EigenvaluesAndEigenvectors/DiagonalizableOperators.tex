@@ -1,0 +1,409 @@
+\subsection{Diagonalizable Operators}
+
+\begin{enumerate}
+    \item[1] Suppose $V$ is a finite-dimensional complex vector space and $T \in \L(V)$. 
+    
+    \begin{enumerate}
+        \item[(a)] Prove that if $T^4 = I$, then $T$ is diagonalizable. 
+        
+        \begin{proof}
+            Well, 
+            \begin{align*}
+                T^4 &= I \\
+                T^4 - I &= 0 \\
+            \end{align*}
+            So $x^4 - 1$ sends $T$ to 0. 
+            \begin{align*}
+                x^4 - 1 &= \\
+                (x^2 + 1)(x^2 - 1) &= \\
+                (x + i)(x - i)(x - 1)(x + 1)
+            \end{align*}
+            By 5.29, this is a polynomial multiple of the minimal polynomial, so it too must only have unique linear factors. Any linear operator which has a minimal polynomial of this form must be diagonalizable, by 5.62. 
+        \end{proof}
+        \item[(b)] Prove that if $T^4 = T$, then $T$ is diagonalizable. 
+        
+        \begin{proof}
+            $x^4 - x$ can be factored into unique linear factors, so we can do the same shit again.  
+        \end{proof}
+
+        \item[(c)] Give an example of an operator $T \in \mathcal{L}(\mathbb{C}^2)$ such that
+        $T^4 = T^2$ and $T$ is not diagonalizable.
+
+        \begin{proof}
+            Our polynomial is... $x^2(x - 1)(x + 1)$. Well, degree is at most 2, so we'd better choose $x^2$ as our minimal polynomial. Well, we could do 
+
+            $$T = \begin{pmatrix}
+                0 & 0 \\
+                1 & 0
+            \end{pmatrix}$$
+            Given the normal basis. Seems about right.
+        \end{proof}
+    \end{enumerate}
+
+    \item[3] Suppose $V$ is finite-dimensional and $T \in \L(V)$. Prove that if $T$ is diagonalizable, then
+    \[
+        V = \lnull T \oplus \lrange T.
+    \]
+
+    \begin{proof}
+        Because $T$ is diagonalizable, there exists a basis of $V$, $v_1, \dots, v_n$, such that $A = \M(T)$ is a diagonal matrix. Consider $v_j$ for $j \in \{1, \dots, n\}$. Because $A$ is a diagonal matrix, $Tv_j = \lambda v_j$ for some $\lambda \in F$. If $\lambda = 0$, then $v_j$ is an element of the null space of $T$. If $\lambda \ne 0$, then $v_j$ is in the range of $T$ because $T(\frac 1 \lambda v_j) = v_j$. If we add the subspaces together, then all the basis vectors will be contained in this subspace, so $V = \null T + \range T$. Furthermore, $\dim \null T + \dim \range T = \dim V = n$ by the fundamental theorem of linear maps. Thus, $V = \null T \oplus \range T$.
+    \end{proof}
+    \item[5] Suppose $V$ is a finite-dimensional complex vector space and $T \in \L(V)$. Prove that $T$ is diagonalizable if and only if
+    \[
+        V = \lnull(T-\lambda I) \oplus \lrange(T-\lambda I)
+    \]
+    for every $\lambda \in \C$.
+
+    \begin{proof}
+        $\implies$ Suppose that $T$ is diagonalizable. Then, for some basis $v_1, \dots, v_n$ such that $A = \M(T)$ is diagonal. Now consider some $\lambda \in F$. $I$ itself is a diagonal matrix, so $A - \lambda I$ is a diagonal matrix. But this is a diagonal representation of $T - \lambda I$, so $T - \lambda I$ is diagonalizable. By exercise 3, if $T - \lambda I$ is diagonalizable then 
+
+        $$V = \null(T - \lambda I) \oplus \range(T - \lambda I)$$
+
+        $\impliedby$ Suppose that $V = \null(T - \lambda I) \oplus \range(T - \lambda I)$ for every $\lambda \in \C$. We apply induction on $\dim V$. 
+
+        Base case: When $\dim V = 0$, the only map is the zero map. The zero map is diagonalizable.
+
+        Quick lemma first. 
+
+        \begin{lemma*}
+            If $T$ is diagonalizable, then $T - \lambda I$ is diagonalizable for all $\lambda \in \C$. 
+        \end{lemma*}
+        \begin{proof}
+            Consider the basis $v_1, \dots, v_n$ where $A = \M(T)$ is a diagonal matrix. Then, because $I$ itself is also a diagonal matrix, $A - \lambda I$ is also diagonal. This is a matrix representation of $T - \lambda I$ over our basis, so $T - \lambda I$ is diagonalizable.
+        \end{proof}
+
+        Inductive case: Suppose that we are given linear map $T$ and our theorem holds for all dimensions less than $\dim V$. Because $\F = \C$, and $\dim V > 0$, we know that $T$ has at least one eigenvalue, $\lambda_1$. Because $\lambda_1$ is an eigenvalue of $T$, $\dim \null(T - \lambda_1 I) > 0$, so by the fundamental theorem of linear maps, $\dim \range(T - \lambda_1 I) < \dim V$. 
+
+        \begin{lemma*}
+            Suppose that $V$ is a finite dimensional complex vector space, $T \in \L(V)$, and that 
+            $$V = \null(T - \lambda I) \oplus \range(T - \lambda I)$$
+            for any $\lambda \in \C$. 
+
+            Then, for any subspace $U$ of $V$ that is invariant over $T$, 
+
+            $$U = \null(T_{|U} - \lambda I) \oplus \range(T_{|U} - \lambda I)$$
+            for all $\lambda \in \C$.
+        \end{lemma*}
+
+        \begin{proof}
+            Suppose we are given $\lambda \in \C$.
+            To establish that 
+            $$U = \range(T_{|U} - \lambda I) \oplus \null(T_{|U} - \lambda I)$$
+
+            it suffices to show that $\range (T_{|U} - \lambda I) \cap \null (T_{|U} - \lambda I) = \{0\}$. Because 
+            \begin{align*}
+                \range (T_{|U} - \lambda I) &\subseteq \range(T - \lambda I) \\
+                \null (T_{|U} - \lambda I) &\subseteq \null(T - \lambda I)
+            \end{align*}
+            If some element $u \in U$ was in $\range (T_{|U} - \lambda I) \cap \null (T_{|U} - \lambda I)$, it would also have to be in $\range T \cap \null T$, which of course contains only 0. Thus, $U = \range (T_{|U} - \lambda I) \oplus \null (T_{|U} - \lambda I)$, as desired.
+        \end{proof}
+
+        Consider the map $S = T - \lambda_1 I$. Of course, $\range S$ is $S$-invariant, because by definition for all $u \in \range S$, $Su \in \range S$. $S$ also satisfies the hypothesis of the theorem since for all $\lambda \in \C$, 
+
+        \begin{align*}
+            V &= \range(T - (\lambda_1 + \lambda)I) \oplus \null(T - (\lambda_1 + \lambda)I) \\
+            &= \range(S - \lambda I) \oplus \null(S - \lambda I)
+        \end{align*}
+        of course, since $\lambda_1 + \lambda \in \C$. Now we can use our 2nd lemma, concluding that 
+
+        $$\range S = \range(S_{|\range S} - \lambda I) \oplus \null(S_{|\range S} - \lambda I)$$
+        for all $\lambda \in C$. This, finally satisfies the inductive hypothesis, and we can conclude that $S_{|\range S}$ is diagonalizable. 
+
+        Now we show that $S$, too, is diagonalizable. Consider a basis for $\range S$ such that the matrix $A_{|\range S} = \M(S_{|\range S})$ is diagonal. Next, consider any basis of $\null S$. Combining these two bases creates a basis for $V$, because $V = \range S \oplus \null S$. If we consider $A = \M(S)$, because all the basis vectors of $\null S$ go to zero, we have just added a bunch of zero rows/columns to the matrix, so it stays diagonal. Since $S$ is diagonalizable, by the first lemma, $T$ is diagonalizable as well. 
+
+
+    \end{proof}
+
+    \item[6] Suppose $T \in \L(\F^5)$ and $\dim E(8,T)=4$. Prove that $T-2I$ or $T-6I$ is invertible.
+
+    \begin{proof}
+        Wow that's quite the large eigenspace we have there, and it only fits one more eigenvalue! We know that for distinct eigenvalues $\lambda_1, \dots, \lambda_m$ of linear operator $T \in \L(V)$, 
+        
+        $$\dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T) \le \dim V$$. 
+
+        Since an eigenspace (which corresponds to an \emph{actual} eigenvalue) must have at least one dimension, we can fit at most one more eigenvalue in there other than 8. A map, $T$, is invertible if and only if $\null T = \{0\}$. Unfortunately, if $\null(T - 2I) \neq \{0\}$, then 2 is an eigenvalue for $T$, and if $\null(T - 6I) \neq \{0\}$, then 6 is an eigenvalue for $T$. We can only have one more, so only one of those two propositions can be true, so one of them must be invertible! 
+    \end{proof}
+
+    \item[10] Find $R,T \in \L(\F^4)$ such that $R$ and $T$ each have $2,6,7$ as eigenvalues, $R$ and $T$ have no other eigenvalues, and there does not exist an invertible operator $S$ such that $R=S^{-1}TS$.
+    
+
+    \begin{proof}
+        We first will show that under this change of basis transformation, that eigenspace dimension is preserved. Suppose that $\lambda \in F$ is an eigenvalue for $R$. Then consider $v \in E(\lambda, R)$. We know: 
+
+        \begin{align*}
+            R &= S^{-1}TS \\
+            SR &= TS \\
+            SRv &= TSv \\
+            S\lambda v &= TSv \\
+            \lambda Sv &= TSv 
+        \end{align*}
+
+        Therefore $Sv \in E(\lambda, T)$. The same argument works in reverse ($T = SRS^{-1}$), so we have an isomorphism. Since $E(\lambda, T)$ is isomorphic to $E(\lambda, R)$, 
+
+        $$\dim E(\lambda, T) = \dim E(\lambda, R)$$
+
+        Thus, eigenspace dimension is preserved. 
+
+        We need only find two maps who have an eigenspace of differing dimension\dots
+
+        Oh, I don't know, can we try 
+
+        \begin{align*}
+            T = \begin{pmatrix}
+                2 & 0 & 0 & 0 \\
+                0 & 6 & 0 & 0 \\
+                0 & 0 & 7 & 0 \\
+                0 & 0 & 0 & 2
+            \end{pmatrix} \\
+            R = \begin{pmatrix}
+                2 & 0 & 0 & 0 \\
+                0 & 6 & 0 & 0 \\
+                0 & 0 & 7 & 0 \\
+                0 & 0 & 0 & 6
+            \end{pmatrix}
+        \end{align*}
+
+        And obviously $\dim E(2, R) \ne \dim R(2, T)$.
+
+    \end{proof}
+
+    \item[11] Find $T \in \L(\C^3)$ such that $6$ and $7$ are eigenvalues of $T$ and such that $T$ does not have a diagonal matrix with respect to any basis of $\C^3$.
+    
+
+    \begin{proof}
+        Consider this upper-triangular matrix w/ respect to the standard basis:
+
+        $$T = \begin{pmatrix}
+            6 & 1 & 0 \\
+            0 & 6 & 0 \\
+            0 & 0 & 7 
+        \end{pmatrix}$$
+
+        Because $T$ is upper-triangular, its only eigenvalues are along the diagonal, being 6 and 7. It suffices to show that $\dim E(6, T) + \dim E(7, T) = 2$, since the sum of the dimensions of the eigenspaces must be equal to the dimension of the vector space in order for a map to be diagonalizable. 
+        
+        We know that $\dim E(6, T) = \dim \null(T - 6I)$. 
+
+        $$T - 6I = \begin{pmatrix}
+            0 & 1 & 0 \\
+            0 & 0 & 0 \\
+            0 & 0 & 1
+        \end{pmatrix}$$
+
+        The dimension of the null space here is obviously one. 
+
+        We know that $\dim E(7, T) = \dim \null(T - 7I)$. 
+
+        $$T - 7I = \begin{pmatrix}
+            -1 & 1 & 0 \\
+            0 & -1 & 0 \\
+            0 & 0 & 0
+        \end{pmatrix}$$
+
+        The first two basis vectors go to linearly independent vectors, and the third goes to zero, so $\dim E(7, T) = 1$ as well. 
+
+    \end{proof}
+
+
+    \item[12] Suppose $T \in \L(\C^3)$ is such that $6$ and $7$ are eigenvalues. Furthermore, suppose $T$ does not have a diagonal matrix with respect to any basis of $\C^3$. Prove that there exists $(z_1,z_2,z_3)\in\C^3$ such that
+    \[
+        T(z_1,z_2,z_3)=(6+8z_1,\;7+8z_2,\;13+8z_3).
+    \]
+
+    \begin{proof}
+        Notice that if there were more than 2 eigenvalues, the sum of the dimensions of the eigenspaces would have to be 3, making $T$ diagonalizable. Therefore, 6 and 7 are the only eigenvalues. 
+
+        If $T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3)$, then $(T - 8I)(z_1, z_2, z_3) = (6, 7, 13)$. We know that $T - 8I$ is surjective because 8 is not an eigenvalue (and therefore $\null(T - 8I) = \{0\}$). So $T - 8I$ can produce any vector we want, including $(6, 7, 13)$.
+    \end{proof}
+
+
+    \item[14]
+    \begin{enumerate}
+        \item[(a)] Give an example of a finite-dimensional complex vector space and an operator $T$ on that vector space such that $T^2$ is diagonalizable but $T$ is not diagonalizable.
+        
+        \begin{proof}
+            Consider the ``shift'' transformation, $T(x, y) = (y, 0)$. The polynomial $z^2$ sends it to zero, and we know it to be minimal because $z$ does not go to zero. Since that is a repeated root, $T$ is not diagonalizable. $T^2 = 0$ obviously. 
+        \end{proof}
+        \item[(b)] Suppose $\F=\C$, $k$ is a positive integer, and $T\in\L(V)$ is invertible. Prove that $T$ is diagonalizable if and only if $T^k$ is diagonalizable.
+        
+        \begin{proof}
+            Suppose that $T$ is diagonalizable. Then consider the diagonal matrix of $T$ with respect to some basis. Raising this diagonal matrix to any power keeps it diagonal, so $T^k$ is also diagonalizable. 
+
+            Suppose that $T^k$ was diagonalizable. Then it has a minimal polynomial of the form 
+
+            \begin{align*}
+                p(z) &= (z - \lambda_1) \dots (z - \lambda_m) \\
+                p(T^k) &= (T^k - \lambda_1I) \dots (T^k - \lambda_mI)
+            \end{align*}
+            Where all $\lambda_i$ are distinct. 
+
+            No $\lambda_i = 0$, because we know that $T$ is invertible, therefore we also know that $\null T = \{0\}$, so there is no eigenvalue of 0.
+
+            Let $q(z) = p(z^k)$ Notice that $q(T) = p(T^k) = 0$. Therefore, $q$ is a polynomial multiple of the minimal polynomial of $T$. Each of the factors of $q$ is of the form $(z^k - \lambda_i)$, which can be factored into $k$ different roots of unity. Because all $\lambda_i$ are unique, we can factor $q$ into all distinct linear factors. Therefore the minimal polynomial of $T$ also has all distinct linear factors. Therefore, $T$ is diagonalizable. 
+            
+        \end{proof}
+    \end{enumerate}
+
+    \item[16] Suppose that $T\in\L(V)$ is diagonalizable. Let $\lambda_1,\ldots,\lambda_m$ denote the distinct eigenvalues of $T$. Prove that a subspace $U$ of $V$ is invariant under $T$ if and only if there exist subspaces $U_1,\ldots,U_m$ of $V$ such that $U_k\subseteq E(\lambda_k,T)$ for each $k$ and
+    \[
+        U=U_1\oplus\cdots\oplus U_m.
+    \]
+
+    \begin{proof}
+        Note that the second side of the equivalance is the same as saying that $U$ has an eigenbasis (we can chain the bases for each $U_k$ to get it, and we can just make each basis vector its own subspace and direct sum them to go back). 
+
+        $\impliedby$ Suppose that there exists an eigenbasis for $U$, name it $u_1, \dots, u_m$. Thus, given $u \in U$ where 
+
+        
+        \begin{align*}
+            u &= a_1u_1 + \dots + a_mu_m \\
+            Tu &= a_1Tu_1 + \dots + a_m Tu_m \\
+            Tu &= \lambda_1a_1u_1 + \dots + \lambda_m a_mu_m \in U 
+        \end{align*}
+
+        $\implies$ Suppose that $U$ is invariant under $T$. Therefore $T_{|U}$ is a sensible map. A diagonalizable operator restricted to a subspace remains diagonalizable (you can use the form of the minimal polynomial to prove this), so $T_{|U}$ also has an eigenbasis.
+        
+    \end{proof}
+
+    \item[17] Suppose $V$ is finite-dimensional. Prove that $\L(V)$ has a basis consisting of diagonalizable operators.
+    
+    \begin{proof}
+        Suppose that $V$ was a finite-dimensional vector space of dimension $n$, and we had some arbitrary basis of it, $v_1, \dots, v_n$. 
+
+        We can use the following basis for : 
+
+        $$
+        T_{i,j} v_k = \begin{cases}
+            v_i & i = j = k \\
+            v_i + v_j & k = i \text{ and } i \ne j \\
+            0 & k \ne i 
+        \end{cases}        
+        $$
+        For a given basis vector, $v_i$ we can add some $T_{i,j}$'s to get anywhere we want because 
+        
+        $$v_1 + v_i, \dots, v_i, \dots, v_n + v_i$$
+
+        Forms a basis of $V$. Therefore, we can produce any linear transformation we want. 
+
+        $T_{i,j}$ is also diagonalizable. Because it sends all basis vectors except for one to 0, $\dim \null T = \dim E(0, T) = n - 1$. Additionally it has an eigenvalue of 1 because 
+
+        $$T_{i,j}(v_i + v_j) = v_i + v_j$$
+        
+
+        This space must have dimension 1, and adding up eigenspace dimensions we get $n$, which means that $T_{i,j}$ is diagonalizable. 
+        
+    \end{proof}
+
+    \item[21] The Fibonacci sequence $F_0,F_1,F_2,\ldots$ is defined by $F_0=0$, $F_1=1$, and $F_n=F_{n-2}+F_{n-1}$ for $n\geq 2$. Define $T\in\L(\R^2)$ by $T(x,y)=(y,x+y)$.
+    \begin{enumerate}
+        \item[(a)] Show that $T^n(0,1)=(F_n,F_{n+1})$ for each nonnegative integer $n$.
+
+        \begin{proof}
+            We proceed by induction. 
+
+            Base Case: $T^0(0, 1) = (0, 1) = (F_0, F_1)$
+
+            Inductive Case: 
+
+            Suppose that $T^n(0, 1) = (F_n, F_{n + 1})$. Then,  
+
+            \begin{align*}
+                T^{n + 1}(0, 1) &= T T^n(0, 1) \\
+                &= T(F_n, F_{n + 1}) \\
+                &= (F_{n + 1}, F_n + F_{n + 1}) \\
+                &= (F_{n + 1}, F_{n + 2})
+            \end{align*}
+            And we have proven our inductive case. So, for all $n \in \mathbb N$, $T^n(0, 1) = (F_n, F_{n + 1})$
+        \end{proof}
+
+        \item[(b)] Find the eigenvalues of $T$.
+
+        \begin{proof}
+            We need to find some $\lambda \in R$ such that $\dim \null(T - \lambda I) \ne 0$. Let's take a look. 
+
+            \begin{align*}
+                (T - \lambda I)(x, y) = (y - \lambda x, x + (1 - \lambda)y) \\
+                y - \lambda x &= 0 \\
+                x + (1 - \lambda)y &= 0 \\
+                y &= \lambda x \\
+                x + (1 - \lambda)(\lambda x) &= 0 
+            \end{align*}
+            
+            If $x = 0$, then $y = \lambda x = 0$, which is not valid for finding null space. So, $x \ne 0$. 
+
+            \begin{align*}
+                1 + \lambda - \lambda^2 &= 0 \\
+                \lambda^2 - \lambda - 1 &= 0
+            \end{align*}
+
+            Quadratic formula says the solutions are 
+
+            $$\frac{1 \pm \sqrt{5}}{2}$$
+
+            These are our two eigenvalues. 
+        \end{proof}
+
+        \item[(c)] Find a basis of $\R^2$ consisting of eigenvectors of $T$.
+
+        \begin{proof}
+            Well, we have our eigenvalues. 
+
+            \begin{align*}
+                T(x, y) &= \lambda (x, y) \\
+                (y, x + y) &= \lambda (x, y) \\
+                y &= \lambda x 
+            \end{align*}
+            Well, in that case we can gloriously choose these vectors: 
+
+            \begin{align*}
+                (1, \frac{1 + \sqrt{5}}{2}) \\
+                (1, \frac{1 - \sqrt{5}}{2})
+            \end{align*}
+        \end{proof}
+
+
+        \item[(d)] Use the solution to (c) to compute $T^n(0,1)$. Conclude that
+        \[
+            F_n=\frac{1}{\sqrt 5}\left[\left(\frac{1+\sqrt 5}{2}\right)^n-\left(\frac{1-\sqrt 5}{2}\right)^n\right]
+        \]
+        for each nonnegative integer $n$.
+
+        \begin{proof}
+            First, we need only write (0, 1) in terms of our awesome new basis. Let's say our two eigenvectors are $v_1$ and $v_2$ for convenience. Well, 
+
+            \begin{align*}
+                \frac{1}{\sqrt 5}(v_1 - v_2) &= \frac{1}{\sqrt{5}}((1, \frac{1 + \sqrt 5}2) - (1, \frac{1 - \sqrt{5}}2)) \\
+                &= \frac{1}{\sqrt{5}}((0, \sqrt 5)) \\
+                &= (0, 1)
+            \end{align*}
+
+
+            \begin{align*}
+                T^n(\frac{1}{\sqrt 5}(v_1 - v_2)) &= \frac 1{\sqrt{5}}(T^n(v_1) - T^n(v_2)) \\
+                &= \frac 1{\sqrt 5}((\frac{1 + \sqrt 5}2)^n v_1 - (\frac{1 - \sqrt 5}2)^n v_2) 
+            \end{align*}
+            Okay, great, well, we care only about the first term of $T^n(0, 1)$ so we can just compute what that first term comes out to, and for both basis vectors that first coefficient happens to be one. 
+
+            $$
+                \frac 1{\sqrt 5}\left(\left(\frac{1 + \sqrt 5}2\right)^n - \left(\frac{1 - \sqrt 5}2\right)^n\right) 
+            $$
+            And we're done! 
+        \end{proof}
+        \item[(e)] Use (d) to conclude that if $n$ is a nonnegative integer, then $F_n$ is the integer closest to
+        \[
+            \frac{1}{\sqrt 5}\left(\frac{1+\sqrt 5}{2}\right)^n.
+        \]
+
+        \begin{proof}
+            Well, the exact answer is 
+
+            \begin{align*}
+                \frac 1{\sqrt 5}\left(\left(\frac{1 + \sqrt 5}2\right)^n - \left(\frac{1 - \sqrt 5}2\right)^n\right) \\
+                \frac 1{\sqrt 5}\left(\frac{1 + \sqrt 5}2\right)^n - \frac{1}{\sqrt 5}\left(\frac{1 - \sqrt 5}2\right)^n
+            \end{align*}
+
+            On that right side, no matter what $n$ is, it will always have magnitude less than 0.5. Therefore, if you round it, you always get the right answer. 
+        \end{proof}
+    \end{enumerate}
+    The number $\frac{1+\sqrt 5}{2}$ is called the golden ratio.
+
+\end{enumerate}
