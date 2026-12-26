@@ -1,5 +1,7 @@
 \subsection{Diagonalizable Operators}
 
+I am quite rusty after the college app grind, so many of these problems required a bit of a push to recall the correct theorems needed to solve them. As such, I have done much more exercises here than I usually do. Thus, this is my \emph{longest} exercises by far, reaching just over double second place (\ref{subsec:TheMinimalPolynomial}). 
+
 \begin{enumerate}
     \item[1] Suppose $V$ is a finite-dimensional complex vector space and $T \in \L(V)$. 
     
@@ -214,7 +216,22 @@
 
         If $T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3)$, then $(T - 8I)(z_1, z_2, z_3) = (6, 7, 13)$. We know that $T - 8I$ is surjective because 8 is not an eigenvalue (and therefore $\null(T - 8I) = \{0\}$). So $T - 8I$ can produce any vector we want, including $(6, 7, 13)$.
     \end{proof}
+\item[13] Suppose $A$ is a diagonal matrix with distinct entries on the diagonal and $B$ is a matrix of the same size as $A$. Show that $AB=BA$ if and only if $B$ is a diagonal matrix.
+    
+    \begin{proof}
+        Obviously, if $B$ was a diagonal matrix, then $AB = BA$. Each basis is just multiplied by some constant for both matrices. 
 
+
+        Now consider that $A$ is a diagonal matrix, and sends basis vector $e_i$ to $\lambda_i e_i$ where all $\lambda_i$ is distinct. Then, 
+
+        \begin{align*}
+            BAe_i = ABe_i \\
+            B\lambda_i e_i = ABe_i \\
+            \lambda_i B e_i = ABe_i 
+        \end{align*}
+
+        Which means that $Be_i$ is an eigenvector of $A$ with eigenvalue $\lambda_i$. But wait! $A$ has the same number of eigenvalues as its dimension, so each eigenspace has dimension 1. Therefore, $Be_i$ must be a scalar multiple of $e_i$, and $e_i$ is therefore also an eigenvector of $B$. If all the basis vectors are eigenvalues, then $B$ is a diagonal matrix.
+    \end{proof}
 
     \item[14]
     \begin{enumerate}

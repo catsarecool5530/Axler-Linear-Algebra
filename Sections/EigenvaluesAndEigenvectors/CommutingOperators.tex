@@ -1,0 +1,143 @@
+
+\subsection{Commuting Operators}
+
+Very short chapter, only 10 total problems. Quite easy problems tho!
+
+\begin{enumerate}
+    \item[1.] Give an example of two commuting operators $S, T$ on $\F^4$ such that there is a subspace of $\F^4$ that is invariant under $S$ but not under $T$ and there is a subspace of $\F^4$ that is invariant under $T$ but not under $S$.
+
+    \begin{proof}
+        I can define: 
+
+        \begin{align*}
+            S(a, b, c, d) &= (b, a, c, d) \\
+            T(a, b, c, d) &= (a, b, d, c)
+        \end{align*}
+
+        $S$ is invariant over $e_4$ but $T$ is not. 
+
+        $T$ is invariant over $e_1$ but $S$ is not. 
+
+        $$ST(a, b, c, d) = TS(a, b, c, d) = (b, a, d, c)$$
+    \end{proof}
+
+    \item[2.] Suppose $\mathcal E$ is a subset of $\L(V)$ and every element of $\mathcal E$ is diagonalizable. Prove that there exists a basis of $V$ with respect to which every element of $\mathcal E$ has a diagonal matrix if and only if every pair of elements of $\mathcal E$ commutes.
+
+    This exercise extends 5.76, which considers the case in which $\mathcal E$ contains only two elements. For this exercise, $\mathcal E$ may contain any number of elements, and $\mathcal E$ may even be an infinite set.
+
+    \begin{proof}
+        $\implies$ Given a basis where both $T_i$ and $T_j$ are diagonal, it is obvious that they commute (since their matrices commute trivially). 
+
+
+        $\impliedby$ Suppose that $n = \dim V$. Presume that we have a set of diagonalizable maps, $T_1, \dots$, potentially infinite, which are all pairwise commutative. If we can construct a basis which is an eigenbasis for all maps then under that basis, all maps will be diagonal. We proceed by induction on $n$. 
+
+        If $\dim V = 1$, then all non-zero vectors are eigenvectors, so we can choose any non-zero vector to create an eigenbasis. 
+
+        Suppose that our hypothesis held for all dimensions $n-1$ and below. Consider the eigenspaces of each of our maps. If we have $E(\lambda, T_i) = V$ for all $i$ in our set, then we can simply choose any basis of our vector space, and that will be an eigenbasis for all the maps. 
+
+        Thus, suppose there is at least one map, let's call it $T_j$ where 
+
+        $$V = E(\lambda_1, T_j) \oplus \dots \oplus E(\lambda_m, T_j)$$
+
+        for some $m > 1$. Because $T_i$ and $T_j$ are commutative for all valid $i$, we know that $T_i$ is invariant over $E(\lambda_k, T_j$ for all $k \in \{1, \dots, m\}$. Thus, $T_{i|E(\lambda_k, T_j)}$ and $T_{j|E(\lambda_k, T_j)}$ both make sense. 
+
+        Clearly, $\dim E(\lambda_k, T_j) < n$, and $T_a$ and $T_b$ being commutative clearly implies that $T_{a|E(\lambda_k, T_j)}$ and $T_{b|E(\lambda_k, T_j)}$ are communative (both maps, of course are well-defined due to communativity with $T_j$), and restricting a diagonalizable operator to a subspace produces another diagonalizable operator, so our inductive hypothesis holds. Now, given basis for each of $E(\lambda_k, T_j)$ which is an eigenbasis for each $T_i$, we can concatenate them to form a full basis for $V$ which is an eigenbasis for all $T_i$, which would correspond to diagonal matricies for all $T_i$. 
+    \end{proof}
+
+    \item[3.] Suppose $S, T \in \L(V)$ are such that $ST = TS$. Suppose $p \in \P(\F)$.
+    \begin{enumerate}
+        \item[(a)] Prove that $\null p(S)$ is invariant under $T$.
+        \item[(b)] Prove that $\range p(S)$ is invariant under $T$.
+    \end{enumerate}
+    See 5.18 for the special case $S = T$.
+
+    \begin{proof}
+        First, if $ST = TS$, then $S^nT = TS^n$ because 
+
+        \begin{align*}
+            S^nT &= \underbrace{SS\dots S}_{n \text{ times}} T \\
+            &= \underbrace{SS\dots S}_{n-1 \text{ times}}TS \\
+            &= \dots \\
+            &= ST\underbrace{SS\dots S}_{n - 1 \text{ times}} \\ 
+            &= T\underbrace{SS \dots S}_{n \text{ times}} \\
+            &= TS^n
+        \end{align*}
+
+        Let's say that $p = a_nz^n + \dots + a_0$. 
+
+        Suppose that $v \in \null p(S)$. Then 
+
+        \begin{align*}
+            p(S)(Tv) &= a_nS^n(Tv) + \dots + a_0 Tv \\
+            &= a_nS^nT(v) + \dots + a_0 Tv \\
+            &= a_n TS^n(v) + \dots + a_0 Tv\\
+            &= T(a_nS^n(v) + \dots + a_0 v) \\
+            &= T(p(S)v) \\
+            &= T(0) \\
+            &= 0 
+        \end{align*}
+        So $Tv \in \null p(S)$, and $\null p(S)$ is invariant under $T$. 
+
+        Suppose that $v \in \range p(S)$. Then there exists some $u \in V$ such that $p(S)u = v$. Then, 
+
+        \begin{align*}
+            p(S)(Tu) &= a_nS^n(Tu) + \dots + a_0 Tu \\
+            &= a_nS^nT(u) + \dots + a_0 Tu \\
+            &= a_n TS^n(u) + \dots + a_0 Tu\\
+            &= T(a_nS^n(u) + \dots + a_0 u) \\
+            &= T(p(S)u) \\
+            &= Tv 
+        \end{align*}
+        Therefore $Tv \in \range p(S)$, and $\range p(S)$ is invariant under $T$. 
+    \end{proof}
+
+    \item[4.] Prove or give a counterexample: If $A$ is a diagonal matrix and $B$ is an upper-triangular matrix of the same size as $A$, then $A$ and $B$ commute.
+    
+    \begin{proof}
+        Let
+$$
+A=\begin{pmatrix}1&0\\0&2\end{pmatrix},
+\qquad
+B=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+$$
+
+Then
+$$
+AB=\begin{pmatrix}1&1\\0&2\end{pmatrix},
+\qquad
+BA=\begin{pmatrix}1&2\\0&2\end{pmatrix}.
+$$
+
+Thus $AB\ne BA$. 
+    \end{proof}
+
+    \item[7.] Suppose $V$ is a complex vector space, $S \in \L(V)$ is diagonalizable, and $T \in \L(V)$ commutes with $S$. Prove that there is a basis of $V$ such that $S$ has a diagonal matrix with respect to this basis and $T$ has an upper-triangular matrix with respect to this basis.
+    
+    \begin{proof}
+        Because $S$ is diagonalizable, 
+
+        $$V = E(\lambda_1, S) \oplus \dots \oplus E(\lambda_m, S)$$
+
+        Because $S$ and $T$ commute, $E(\lambda_i, S)$ is invariant under $T$. Under some basis, if each $T_{|E(\lambda_i, S)}$ is upper-triangular, then $T$ is upper-triangular. Under some basis, if each $S_{|E(\lambda_i, S)}$ is diagonal, then $S$ will diagonal too. Both can be shown by just concatenating the bases for each subspace. 
+        
+        Consider one such $T_{|E(\lambda_i, S)}$. We can choose \emph{any} basis here, and $S_{|E(\lambda_i, S)}$ would be diagonal. Because $V$ is complex, we know that there exists a basis such that $T_{|E(\lambda_i, S)}$ is upper-triangular. So choose that one. 
+
+        After that, we combine the bases from each subspace to form the desired basis. 
+    \end{proof}
+
+
+    \item[10.] Give an example of two commuting operators $S, T$ on a finite-dimensional real vector space such that $S + T$ has an eigenvalue that does not equal an eigenvalue of $S$ plus an eigenvalue of $T$ and $ST$ has an eigenvalue that does not equal an eigenvalue of $S$ times an eigenvalue of $T$.
+
+    This exercise shows that 5.81 does not hold on real vector spaces.
+
+    \begin{proof}
+        I can call $S$ the $30^\circ$ clockwise rotation and $T$ the $30^\circ$ degree counterclockwise rotation in $\R^2$. Neither of these have any eigenvalues. However, $ST = TS = I$, which obviously has the eigenvalue $1$, and, for example, for the vector $(1, 0)$, 
+        \begin{align*}
+            (S + T)(1, 0) &= S(1, 0) + T(1, 0) \\
+            &= (\frac{\sqrt{3}}2, -\frac 12) + (\frac{\sqrt{3}}2, \frac 12) \\
+            &= (\sqrt 3, 0) \\
+            &= \sqrt 3(1, 0)
+        \end{align*}
+        So, $\sqrt 3$ is clearly an eigenvalue here. 
+    \end{proof}
+\end{enumerate}
