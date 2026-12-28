@@ -1,0 +1,428 @@
+\subsection{Inner Products and Norms}
+
+\begin{enumerate}
+    \item[1.] Prove or give a counterexample: If $v_1,\ldots,v_m\in V$, then
+    \[ \sum_{j=1}^m\sum_{k=1}^m \langle v_j,v_k\rangle \ge 0. \]
+
+    \begin{proof}
+        Using additivity, we have: 
+
+        \begin{align*}
+            \sum_{j = 1}^m\sum_{k = 1}^m \inner{v_j, v_k} &= \sum_{j = 1}^m\inner{v_j, \sum_{k = 1}^m v_k} \\
+            &= \inner{\sum_{j = 1}^m v_j, \sum_{k = 1}^m v_k}
+        \end{align*}
+
+        Because the first and second terms are equal, the expression must be a non-negative real number by the positivity requirement of the inner product. 
+    \end{proof}
+
+    \item[2.] Suppose $S\in\L(V)$. Define $\langle \cdot,\cdot\rangle_1$ by
+    \[ \langle u,v\rangle_1=\langle Su,Sv\rangle \]
+    for all $u,v\in V$. Show that $\langle \cdot,\cdot\rangle_1$ is an inner product on $V$ if and only if $S$ is injective.
+
+    \begin{proof}
+        Consider some $v \in V$, and suppose that $S \in \L(V)$. 
+
+        Now let us consider the conditions for an inner product space. 
+
+        \begin{enumerate}
+            \item Positivity 
+            
+            $$\inner{v, v}_1 = \inner{Sv, Sv} \ge 0.$$
+
+            \item Definiteness 
+            
+            $\impliedby$ We know that  
+
+            $$\inner{0, 0}_1 = \inner{S(0), S(0)} = \inner{0, 0} = 0$$
+
+            $\implies$ This is the one that depends on the injectivity of $S$. For a vector $v$, $\inner{v, v}_1 = 0$ if and only if $Sv = 0$, since otherwise $\inner{Sv, Sv}$ cannot be zero. 
+
+            Suppose that $S$ was injective. Then $0$ is the unique value that maps to zero. This satisfies definiteness. 
+
+            Suppose that $S$ was not injective. Then, there is some $u \in V$, $u \ne 0$, such that $\inner{u, u}_1 = \inner{Su, Su} = 0$, violating the definiteness property. 
+
+            \item Additivity in first slot 
+            
+            Given $u, v, w \in V$, we have 
+
+            \begin{align*}
+                \inner{u + v, w}_1 &= \inner{S(u + v), Sw} \\
+                &= \inner{Su + Sv, Sw} \\
+                &= \inner{Su, Sw} + \inner{Sv, Sw} \\
+                &= \inner{u, w}_1 + \inner{v, w}_1  
+            \end{align*}
+
+            \item Homogeneity in first slot 
+            
+            Given $u, v \in V$ and $\lambda \in \F$, 
+
+            \begin{align*}
+                \inner{\lambda u, v}_1 &= \inner{S(\lambda u), Sv} \\
+                &= \inner{\lambda Su, Sv} \\
+                &= \lambda \inner{Su, Sv} \\
+                &= \lambda \inner{u, v}_1
+            \end{align*}
+            
+            \item Conjugate symmetry 
+        
+            Given $u, v \in V$, 
+
+            \begin{align*}
+                \inner{u, v}_1 &= \inner{Su, Sv} \\
+                &= \overline{\inner{Sv, Su}} \\
+                &= \overline{\inner{v, u}_1}
+            \end{align*}
+        \end{enumerate}
+    \end{proof}
+
+    \item[3.] \begin{enumerate}
+        \item[(a)] Show that the function taking an ordered pair $((x_1,x_2),(y_1,y_2))$ of elements of $\R^2$ to $|x_1y_1|+|x_2y_2|$ is not an inner product on $\R^2$.
+        
+        \begin{proof}
+            This function fails to satisfy additivity in the first slot. Lets call our function $f: \R^2 \times \R^2 \to \R$. Then, 
+
+            \begin{align*}
+                0 = f((0, 0), (1, 0)) &= f((-1, 0) + (1, 0), (1, 0)) \\
+                &\ne f((-1, 0), (1, 0)) + f((1, 0), (1, 0)) \\
+                &= 1 + 1 \\
+                &= 2
+            \end{align*}
+        \end{proof}
+        \item[(b)] Show that the function taking an ordered pair $((x_1,x_2,x_3),(y_1,y_2,y_3))$ of elements of $\R^3$ to $x_1y_1+x_3y_3$ is not an inner product on $\R^3$.
+        
+        \begin{proof}
+            It fails definiteness. The vector $(0, 1, 0)$'s product with itself is zero even though the vector is not zero. 
+        \end{proof}
+    \end{enumerate}
+
+    \item[5.] Suppose $V$ is a real inner product space.
+    \begin{enumerate}
+        \item[(a)] Show that $\langle u+v,u-v\rangle=\|u\|^2-\|v\|^2$ for every $u,v\in V$.
+        \begin{proof}
+            \begin{align*}
+                \inner{u + v, u - v}
+                &= \inner{u + v, u} + \inner{u + v, -v} \\
+                &= \inner{u + v, u} - \inner{u + v, v} \\
+                &= \inner{u,u} + \inner{v,u} - \inner{u,v} - \inner{v,v} \\
+                &= \inner{u, u} + \inner{v, u} - \inner{v, u} - \inner{v, v} \\
+                &= \|u\|^2 - \|v\|^2,
+            \end{align*}
+            where the last equality uses symmetry of the real inner product.
+        \end{proof}
+        \item[(b)] Show that if $u,v\in V$ have the same norm, then $u+v$ is orthogonal to $u-v$.
+
+        \begin{proof}
+            Since $\|u\|^2 = \|v\|^2$, 
+
+            \begin{align*}
+                \inner{u + v, u - v} &= 0
+            \end{align*}
+
+            And that is the definition of orthogonality. 
+        \end{proof}
+        \item[(c)] Use (b) to show that the diagonals of a rhombus are perpendicular to each other.
+
+        \begin{proof}
+            Given a rhombus with a point on the origin and whose two sides touching the origin can be represented by vectors $u$ and $v$, the diagonals are $u + v$ and $u - v$ (these vectors start in a different spot, but translations do not change whether they are perpendular or not). Since $u$ and $v$ have the same length, that is enough to conclude that $u + v$ and $u - v$ are orthogonal, and therefore perpendicular.  
+        \end{proof}
+    \end{enumerate}
+
+    \item[6.] Suppose $u,v\in V$. Prove that $\langle u,v\rangle=0 \iff \|u\| \le \|u+av\|$ for all $a\in\F$.
+    
+    \begin{proof}
+        Consider some $u, v \in V$ and $a \in \F$. 
+
+        \begin{align*}
+            \|u + av\|^2 &= \inner{u + av, u + av} \\
+            &= \inner{u, u} + \inner{u, av} + \inner{av, u} + \inner{av, av} \\
+            &= \|u\|^2 + \bar a \inner{u, v} + a \inner{v, u} + a \bar a\inner{v, v} \\
+            &= \|u\|^2 + \bar a \inner{u, v} + a \overline{\inner{u, v}} + |a|^2 \inner{v, v} \\
+            &= \|u\|^2 + \bar a \inner{u, v} + \overline{\bar a \inner{u, v}} + |a|^2 \|v\|^2 \\
+            &= \|u\|^2 + 2 \Re(\bar a \inner{u, v}) + |a|^2 \|v\|^2 \\
+        \end{align*}
+
+        $\implies$ If $\inner{u, v} = 0$, then 
+
+        \begin{align*}
+            \|u + av\|^2 &= \|u\|^2 + 2 \Re(\bar a \inner{u, v}) + |a|^2 \|v\|^2 \\
+            &= \|u\|^2 + |a|^2 \|v\|^2 \\
+            &\ge \|u\|^2 \\
+            \|u + av\| &\ge \|u\|
+        \end{align*}
+
+        As desired.
+        
+        $\impliedby$ Suppose that $\inner{u, v} \ne 0$. We know that $v \ne 0$ because $\inner{u, 0} = 0$ for all $u \in V$. Then we can define $a = -\frac{\inner{u, v}}{\|v\|^2}$, a familiar form from the orthogonal decomposition formula. Then, we get 
+
+        \begin{align*}
+            \|u + av\|^2 &= \|u\|^2 + 2 \Re(\bar a \inner{u, v}) + |a|^2 \|v\|^2 \\
+            &= \|u\|^2 + 2 \Re(-\frac{\overline{\inner{u, v}}}{\|v\|^2} \inner{u, v}) + |-\frac{\inner{u, v}}{\|v\|^2}|^2\|v\|^2 \\
+            &= \|u\|^2 + 2 \Re(-\frac{|\inner{u, v}|^2}{\|v\|^2}) + \frac{|\inner{u, v}|^2}{\|v\|^2} \\
+            &= \|u\|^2 - 2\frac{|\inner{u, v}|^2}{\|v\|^2} + \frac{|\inner{u, v}|^2}{\|v\|^2} \\
+            &= \|u\|^2 - \frac{|\inner{u, v}|^2}{\|v\|^2} \\
+            \|u + av\| &< \|u\|
+        \end{align*}
+
+        So there exists $a \in \F$ where $\|u\| > \|u + av\|$. While I couldn't quite figure out how to prove this was \emph{minimal}, the example is all we need. 
+    \end{proof}
+
+    \item[7.] Suppose $u,v\in V$. Prove that $\|au+bv\|=\|bu+av\|$ for all $a,b\in\R$ if and only if $\|u\|=\|v\|$.
+    \begin{proof}
+        Consider $a, b \in \R$ and $u, v \in V$. 
+
+        \begin{align*}
+            \|au+bv\|^2
+            &= |a|^2\|u\|^2+|b|^2\|v\|^2
+               +2ab\Re\inner{u,v}, \\
+            \|bu+av\|^2
+            &= |b|^2\|u\|^2+|a|^2\|v\|^2
+               +2ab\Re\inner{u,v}.
+        \end{align*}
+
+        $\impliedby$ If $\|u\|=\|v\|$, then
+        \[
+        \|au+bv\|^2-\|bu+av\|^2
+        =(a^2-b^2)(\|u\|^2-\|v\|^2)=0.
+        \]
+        Thus $\|au+bv\|=\|bu+av\|$.
+
+        $\implies$ Suppose $\|au+bv\|=\|bu+av\|$ for all $a,b\in\R$.
+        Taking $a=1$ and $b=0$ gives
+        \[
+        \|u\|^2=\|v\|^2,
+        \]
+        and hence $\|u\|=\|v\|$.
+    \end{proof}
+
+    \item[8.] Suppose $a,b,c,x,y\in\R$ and $a^2+b^2+c^2+x^2+y^2\le 1$. Prove that $a+b+c+4x+9y\le 10$.
+    
+    \begin{proof}
+        Consider $u, v \in \R^5$ where 
+
+        $$u = (a, b, c, x, y) \quad \text{and} \quad v = (1, 1, 1, 4, 9)$$
+
+        We know that 
+
+        $$a^2 + b^2 + c^2 + x^2 + y^2 = \|u\|^2 \le 1$$
+
+        which implies $\|u\| \le 1$. 
+
+        and that 
+
+        $$a + b + c + 4x + 9y = \inner{u, v}$$
+
+        Recall the Cauchy-Schwarz inequality. 
+
+        \begin{align*}
+            |\inner{u, v}| &\le \|u\| \|v\| \\
+            &\le 1 \cdot 10 \\
+            a + b + c + 4x + 9y &\le 10 
+        \end{align*}
+
+    \end{proof}
+
+    \item[9.] Suppose $u,v\in V$ and $\|u\|=\|v\|=1$ and $\langle u,v\rangle=1$. Prove that $u=v$.
+    
+    \begin{proof}
+        Consider $\|u - v\|$. 
+
+        \begin{align*}
+            \|u - v\|^2 &= \|u\|^2 + \|v\|^2 - 2\Re(\inner{u, v}) \\
+            &= 2 - 2 \\
+            &= 0
+        \end{align*}
+
+        Because $\|u - v\| = 0$, that means $u- v = 0$ and thus that $u = v$. 
+    \end{proof}
+
+    \item[10.] Suppose $u,v\in V$ and $\|u\|\le 1$ and $\|v\|\le 1$. Prove that
+    \[ \sqrt{1-\|u\|^2}\sqrt{1-\|v\|^2}\le 1-|\langle u,v\rangle|. \]
+
+
+    \begin{proof}
+        By the trivial inequality,
+
+
+        \begin{align*}
+            0 &\le (\|u\| - \|v\|)^2 \\
+            &= \|u\|^2 + \|v\|^2 - 2\|u\|\|v\| \\
+            2\|u\|\|v\| &\le  \|u\|^2 + \|v\|^2
+        \end{align*}
+
+        \begin{align*}
+            \sqrt{1 - \left\|u\right\|^2} \sqrt{1 - \left\|v\right\|^2} &= \sqrt{1 - \left\|u\right\|^2 - \left\|v\right\|^2 + \|u\|^2\|v\|^2} \\
+            &= \sqrt{1 - (\left\|u\right\|^2 + \left\|v\right\|^2) + \|u\|^2\|v\|^2} \\
+            &\ge \sqrt{1 - 2\|u\|\|v\| + \|u\|^2\|v\|^2} \\
+            &= \sqrt{(1 - \|u\|\|v\|)^2} \\
+            &= 1 - \|u\|\|v\| \text{ (valid because } \|u\|\|v\| \le 1 \text{)} \\
+            &\ge 1 - |\inner{u, v}| \text{ (by Cauchy-Schwarz)}
+        \end{align*}
+
+    \end{proof}
+
+    \item[12.] Suppose $a,b,c,d$ are positive numbers.
+    \begin{enumerate}
+        \item Prove that $\displaystyle (a+b+c+d)\left(\frac1a+\frac1b+\frac1c+\frac1d\right)\ge 16$.
+        
+        \begin{proof}
+            Suppose that $u, v \in \R^4$ and 
+
+            \begin{align*}
+                u &= (\sqrt a, \sqrt b, \sqrt c, \sqrt d) \\
+                v &= (\frac1{\sqrt a}, \frac1{\sqrt b}, \frac1{\sqrt c}, \frac1{\sqrt d})
+            \end{align*}
+            Because $a, b, c$ and $d$ are all positive these square roots make sense. Then, from Cauchy-Schwarz, 
+
+            \begin{align*}
+                |\inner{u, v}| &\le \|u\|\|v\| \\
+                |\inner{u, v}|^2 &\le \|u\|^2\|v\|^2 \\
+                16 &\le (a + b + c + d)\left(\frac1a+\frac1b+\frac1c+\frac1d\right)
+            \end{align*}
+        \end{proof}
+
+        \item For which positive numbers $a,b,c,d$ is the inequality above an equality?
+        
+        \begin{proof}
+            For Cauchy-Schwarz, it becomes an equality when both vectors are scalar multiples of each other. Consider just $a$. From the first element of $u$ to the first element of $v$, it is scaled by $\frac{1}{a}$. We would like all elements to be scaled by the same amount. Under the positive real numbers, $\frac{1}{x}$ is a bijection, so our inequality is an equality when $a = b = c = d$. 
+        \end{proof}
+    \end{enumerate}
+
+    \item[13.] Show that the square of an average is less than or equal to the average of the squares. More precisely, show that if $a_1,\ldots,a_n\in\R$, then the square of the average of $a_1,\ldots,a_n$ is less than or equal to the average of $a_1^2,\ldots,a_n^2$.
+
+    \begin{proof}
+        Given $a_1, \dots, a_n \in \R$, we desire to show that 
+
+        \begin{align*}
+            \left(\frac{a_1 + \dots + a_n}{n}\right)^2 &\le \frac{a_1^2 + \dots + a_n^2}{n} \\
+            (a_1 + \dots + a_n)^2 &\le n(a_1^2 + \dots + a_n^2)
+        \end{align*}
+
+        Consider 
+
+        \begin{align*}
+            u &= (a_1, \dots, a_n) \\
+            v &= (1, \dots, 1) 
+        \end{align*}
+
+        Cauchy-Schwarz-ing it. rn. 
+
+        \begin{align*}
+            |\inner{u, v}|^2 &\le \|u\|^2\|v\|^2 \\
+            (a_1 + \dots + a_n)^2 &\le (a_1^2 + \dots + a_n^2)(n)
+        \end{align*}
+
+
+        
+    \end{proof}
+
+    \item[14.] Suppose $v\in V$ and $v\ne 0$. Prove that $v/\|v\|$ is the unique closest element on the unit sphere of $V$ to $v$. More precisely, prove that if $u\in V$ and $\|u\|=1$, then
+    \[ \left\|v-\frac{v}{\|v\|}\right\| \le \|v-u\|, \]
+    with equality only if $u=v/\|v\|$.
+
+
+    \begin{proof}
+        
+    \end{proof}
+
+    \item[15.] Suppose $u,v$ are nonzero vectors in $\R^2$. Prove that
+    \[ \langle u,v\rangle=\|u\|\,\|v\|\cos\theta, \]
+    where $\theta$ is the angle between $u$ and $v$ (thinking of $u$ and $v$ as arrows with initial point at the origin).
+    \par \emph{Hint:} Use the law of cosines on the triangle formed by $u$, $v$, and $u-v$.
+
+    \item[16.] The angle between two vectors (thought of as arrows with initial point at the origin) in $\R^2$ or $\R^3$ can be defined geometrically. However, geometry is not as clear in $\R^n$ for $n>3$. Thus the angle between two nonzero vectors $x,y\in\R^n$ is defined to be
+    \[ \arccos\frac{\langle x,y\rangle}{\|x\|\,\|y\|}, \]
+    where the motivation for this definition comes from Exercise 15. Explain why the Cauchy--Schwarz inequality is needed to show that this definition makes sense.
+
+    \item[17.] Prove that
+    \[ \left(\sum_{k=1}^n a_k b_k\right)^2 \le
+       \left(\sum_{k=1}^n k a_k^2\right)\left(\sum_{k=1}^n \frac{b_k^2}{k}\right) \]
+    for all real numbers $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$.
+
+    \item[18.] \begin{enumerate}
+        \item[(a)] Suppose $f\colon [1,\infty)\to[0,\infty)$ is continuous. Show that
+        \[ \left(\int_1^\infty f\right)^2\le \int_1^\infty x^2(f(x))^2\,dx. \]
+        \item[(b)] For which continuous functions $f\colon [1,\infty)\to[0,\infty)$ is the inequality in (a) an equality with both sides finite?
+    \end{enumerate}
+
+    \item[19.] Suppose $v_1,\ldots,v_n$ is a basis of $V$ and $T\in\L(V)$. Prove that if $\lambda$ is an eigenvalue of $T$, then
+    \[ |\lambda|^2\le\sum_{j=1}^n\sum_{k=1}^n |\M(T)_{j,k}|^2, \]
+    where $\M(T)_{j,k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1,\ldots,v_n$.
+
+    \item[20.] Prove that if $u,v\in V$, then $\bigl|\|u\|-\|v\|\bigr|\le \|u-v\|$.
+    \par The inequality above is called the \emph{reverse triangle inequality}. For the reverse triangle inequality when $V=\C$, see Exercise 2 in Chapter 4.
+
+    \item[21.] Suppose $u,v\in V$ are such that
+    \[ \|u\|=3,\qquad \|u+v\|=4,\qquad \|u-v\|=6. \]
+    What number does $\|v\|$ equal?
+
+    \item[22.] Show that if $u,v\in V$, then
+    \[ \|u+v\|\,\|u-v\|\le \|u\|^2+\|v\|^2. \]
+
+    \item[23.] Suppose $v_1,\ldots,v_m\in V$ are such that $\|v_k\|\le 1$ for each $k=1,\ldots,m$. Show that there exist $a_1,\ldots,a_m\in\{1,-1\}$ such that
+    \[ \|a_1v_1+\cdots+a_mv_m\|\le\sqrt m. \]
+
+    \item[24.] Prove or give a counterexample: If $\|\cdot\|$ is the norm associated with an inner product on $\R^2$, then there exists $(x,y)\in\R^2$ such that $\|(x,y)\|\ne\max\{|x|,|y|\}$.
+
+    \item[25.] Suppose $p>0$. Prove that there is an inner product on $\R^2$ such that the associated norm is given by
+    \[ \|(x,y)\|=\bigl(|x|^p+|y|^p\bigr)^{1/p} \]
+    for all $(x,y)\in\R^2$ if and only if $p=2$.
+
+    \item[26.] Suppose $V$ is a real inner product space. Prove that
+    \[ \langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2}{4} \]
+    for all $u,v\in V$.
+
+    \item[27.] Suppose $V$ is a complex inner product space. Prove that
+    \[ \langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2+\|u+iv\|^2\,i-\|u-iv\|^2\,i}{4} \]
+    for all $u,v\in V$.
+
+    \item[28.] A \emph{norm} on a vector space $U$ is a function
+    \[ \|\cdot\|\colon U\to[0,\infty) \]
+    such that $\|u\|=0$ if and only if $u=0$, $\|\alpha u\|=|\alpha|\|u\|$ for all $\alpha\in\F$ and all $u\in U$, and $\|u+v\|\le \|u\|+\|v\|$ for all $u,v\in U$. Prove that a norm satisfying the parallelogram equality comes from an inner product (in other words, show that if $\|\cdot\|$ is a norm on $U$ satisfying the parallelogram equality, then there is an inner product $\langle \cdot,\cdot\rangle$ on $U$ such that $\|u\|=\langle u,u\rangle^{1/2}$ for all $u\in U$).
+
+    \item[29.] Suppose $V_1,\ldots,V_m$ are inner product spaces. Show that the equation
+    \[ \langle (u_1,\ldots,u_m),(v_1,\ldots,v_m)\rangle=\langle u_1,v_1\rangle+\cdots+\langle u_m,v_m\rangle \]
+    defines an inner product on $V_1\times\cdots\times V_m$.
+    \par In the expression above on the right, for each $k=1,\ldots,m$, the inner product $\langle u_k,v_k\rangle$ denotes the inner product on $V_k$. Each of the spaces $V_1,\ldots,V_m$ may have a different inner product, even though the same notation is used here.
+
+    \item[30.] Suppose $V$ is a real inner product space. For $u,v,w,x\in V$, define
+    \[ \langle u+iv,w+ix\rangle_{\C}=\langle u,w\rangle+\langle v,x\rangle+(\langle v,w\rangle-\langle u,x\rangle)i. \]
+    \begin{enumerate}
+        \item[(a)] Show that $\langle \cdot,\cdot\rangle_{\C}$ makes $V_{\C}$ into a complex inner product space.
+        \item[(b)] Show that if $u,v\in V$, then
+        \[ \langle u,v\rangle_{\C}=\langle u,v\rangle \quad\text{and}\quad \|u+iv\|_{\C}^2=\|u\|^2+\|v\|^2. \]
+    \end{enumerate}
+    See Exercise 8 in Section 1B for the definition of the complexification $V_{\C}$.
+
+    \item[31.] Suppose $u,v,w\in V$. Prove that
+    \[ \left\|w-\tfrac12(u+v)\right\|^2
+       =\frac{\|w-u\|^2+\|w-v\|^2}{2}-\frac{\|u-v\|^2}{4}. \]
+
+    \item[32.] Suppose that $E$ is a subset of $V$ with the property that $u,v\in E$ implies $\tfrac12(u+v)\in E$. Let $w\in V$. Show that there is at most one point in $E$ that is closest to $w$. In other words, show that there is at most one $u\in E$ such that
+    \[ \|w-u\|\le \|w-x\| \]
+    for all $x\in E$.
+
+    \item[33.] Suppose $f,g$ are differentiable functions from $\R$ to $\R^n$.
+    \begin{enumerate}
+        \item[(a)] Show that
+        \[ \langle f(t),g(t)\rangle'=\langle f'(t),g(t)\rangle+\langle f(t),g'(t)\rangle. \]
+        \item[(b)] Suppose $c$ is a positive number and $\|f(t)\|=c$ for every $t\in\R$. Show that $\langle f'(t),f(t)\rangle=0$ for every $t\in\R$.
+        \item[(c)] Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\R^n$ centered at the origin.
+    \end{enumerate}
+    A function $f\colon\R\to\R^n$ is called differentiable if there exist differentiable functions $f_1,\ldots,f_n$ from $\R$ to $\R$ such that $f(t)=(f_1(t),\ldots,f_n(t))$ for each $t\in\R$. Furthermore, for each $t\in\R$, the derivative $f'(t)\in\R^n$ is defined by $f'(t)=(f_1'(t),\ldots,f_n'(t))$.
+
+    \item[34.] Use inner products to prove Apollonius's identity: In a triangle with sides of length $a$, $b$, and $c$, let $d$ be the length of the line segment from the midpoint of the side of length $c$ to the opposite vertex. Then
+    \[ a^2+b^2=\tfrac12 c^2+2d^2. \]
+
+    \item[35.] Fix a positive integer $n$. The \emph{Laplacian} $\Delta p$ of a twice differentiable real-valued function $p$ on $\R^n$ is the function on $\R^n$ defined by
+    \[ \Delta p=\frac{\partial^2 p}{\partial x_1^2}+\cdots+\frac{\partial^2 p}{\partial x_n^2}. \]
+    The function $p$ is called \emph{harmonic} if $\Delta p=0$.
+    \par A polynomial on $\R^n$ is a linear combination (with coefficients in $\R$) of functions of the form
+    \[ x_1^{m_1}\cdots x_n^{m_n}, \]
+    where $m_1,\ldots,m_n$ are nonnegative integers.
+    \par Suppose $q$ is a polynomial on $\R^n$. Prove that there exists a harmonic polynomial $p$ on $\R^n$ such that $p(x)=q(x)$ for every $x\in\R^n$ with $\|x\|=1$.
+    \par The only fact about harmonic functions that you need for this exercise is that if $p$ is a harmonic function on $\R^n$ and $p(x)=0$ for all $x\in\R^n$ with $\|x\|=1$, then $p=0$.
+    \par \emph{Hint:} A reasonable guess is that the desired harmonic polynomial $p$ is of the form $q+(1-\|x\|^2)r$ for some polynomial $r$. Prove that there is a polynomial $r$ on $\R^n$ such that $q+(1-\|x\|^2)r$ is harmonic by defining an operator $T$ on a suitable vector space by
+    \[ Tr=\Delta\bigl((1-\|x\|^2)r\bigr) \]
+    and then showing that $T$ is injective and hence surjective.
+\end{enumerate}
+
