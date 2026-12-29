@@ -36,7 +36,7 @@ that $v + U = x + W$. Prove that $U = W$.
     \begin{proof}
         If $c \notin \range T$, then trivially $\{x \in V: Tx = c\}$ is empty. 
 
-        If $c \in \range T$, then there is some $v \in V$ such that $Tv = c$. We will show that $\{x \in V: Tx = c\} = v + \null T$. Consider another $w \in V$ such that $Tw = c$. Then, $T(v - w) = Tv - Tw = 0$, so $v - w \in \null T$. Since $w = v - (v - w) \in v + \null T$, we are done.
+        If $c \in \range T$, then there is some $v \in V$ such that $Tv = c$. We will show that $\{x \in V: Tx = c\} = v + \text{null } T$. Consider another $w \in V$ such that $Tw = c$. Then, $T(v - w) = Tv - Tw = 0$, so $v - w \in \text{null } T$. Since $w = v - (v - w) \in v + \text{null } T$, we are done.
     \end{proof}
 
     (b) Explain why the set of solutions to a system of linear equations such as
@@ -108,7 +108,7 @@ U = \{(x_1, x_2, \dots) \in \mathbf{F}^{\infty} : x_k \ne 0 \text{ for only fini
     \end{proof}
 
     \item[16] Suppose $\varphi \in \mathcal{L}(V, \mathbf{F})$ and $\varphi \neq 0$. Prove that
-    $\dim\bigl(V/(\null\varphi)\bigr) = 1$.
+    $\dim\bigl(V/(\text{null }\varphi)\bigr) = 1$.
 
     \begin{proof}
         By the rank-nullity theorem, 
@@ -120,14 +120,14 @@ U = \{(x_1, x_2, \dots) \in \mathbf{F}^{\infty} : x_k \ne 0 \text{ for only fini
         Because we know that $\varphi \neq 0$, we know that $\dim \range \varphi > 0$. But $\F$ only has one dimension, so $\dim \range \varphi \leq 1$. Therefore, $\dim \range \varphi = 1$.
 
         \begin{align*}
-            \dim V &= \dim \null \varphi + 1 \\
-            \dim \null \varphi &= \dim V - 1
+            \dim V &= \dim \text{null } \varphi + 1 \\
+            \dim \text{null } \varphi &= \dim V - 1
         \end{align*}
 
         It is already proven that $\dim V/U = \dim V - \dim U$. So, 
 
         \begin{align*}
-            \dim V/\null \varphi &= \dim V - \dim \null \varphi \\
+            \dim V/\text{null } \varphi &= \dim V - \dim \text{null } \varphi \\
             &= \dim V - (\dim V - 1) \\
             &= 1
         \end{align*}
@@ -137,15 +137,15 @@ U = \{(x_1, x_2, \dots) \in \mathbf{F}^{\infty} : x_k \ne 0 \text{ for only fini
     \item[19] Suppose $T \in \mathcal{L}(V, W)$ and $U$ is a subspace of $V$. Let $\pi$
     denote the quotient map from $V$ onto $V/U$. Prove that there exists
     $S \in \mathcal{L}(V/U, W)$ such that $T = S \circ \pi$ if and only if
-    $U \subseteq \null T$.
+    $U \subseteq \text{null } T$.
 
     \begin{proof}
-        Suppose that $U \subseteq \null T$. Then, for all $v_1, v_2 \in v + U$, $Tv_1 = Tv_2$. Then, the choice of $S$ is obvious. 
+        Suppose that $U \subseteq \text{null } T$. Then, for all $v_1, v_2 \in v + U$, $Tv_1 = Tv_2$. Then, the choice of $S$ is obvious. 
 
         $$S(v + U) = Tv$$
 
-        This holds no matter which element we use as the vector in $v + U$ since they're all a difference of some element in $\null T$. Thus we have constructed out map.
+        This holds no matter which element we use as the vector in $v + U$ since they're all a difference of some element in $\text{null } T$. Thus we have constructed out map.
 
-        Suppose that $U \not \subseteq \null T$. Then, there is some $u \in U \backslash \null T$. Given some vector $v \in V$, we have that $\pi(v) = \pi(v + u)$, but $Tv \neq T(v + u)$. Since $S$ can't differentiate between what was originally $v$ and what was originally $v + u$, $S$ cannot exist.
+        Suppose that $U \not \subseteq \text{null } T$. Then, there is some $u \in U \backslash \text{null } T$. Given some vector $v \in V$, we have that $\pi(v) = \pi(v + u)$, but $Tv \neq T(v + u)$. Since $S$ can't differentiate between what was originally $v$ and what was originally $v + u$, $S$ cannot exist.
     \end{proof}
 \end{enumerate}

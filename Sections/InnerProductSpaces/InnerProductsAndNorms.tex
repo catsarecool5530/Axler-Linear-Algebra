@@ -321,22 +321,78 @@
 
 
     \begin{proof}
+        Consider $u, v \in V$, $v \neq 0$, and $\lVert u \rVert = 1$. Then, 
+        
+        $$
+        \begin{aligned}
+            \lvert \langle u,v \rangle  \rvert & \le \lVert u \rVert \lVert v \rVert \\
+            \mathrm{Re}(\langle u,v \rangle) & \le \lVert u \rVert \lVert v \rVert \\
+            -2\mathrm{Re}(\langle u,v \rangle ) & \ge -2\lVert u \rVert \lVert v \rVert 
+        \end{aligned}
+        $$
+
+        We also have 
+
+        $$
+        \begin{aligned}
+            \lVert v - \frac{v}{\lVert v \rVert } \rVert & = \lVert v\left(1 - \frac{1}{\lVert v \rVert }\right) \rVert \\
+            & = \lVert (1 - \frac{1}{\lVert v \rVert })v \rVert \\
+            & = \lvert 1 - \frac{1}{\lVert v \rVert } \rvert \lVert v \rVert \\
+            & = \lvert \lVert v \rVert -1 \rvert \\
+            \lVert v - \frac{v}{\lVert v \rVert } \rVert ^{2} & = (\lVert v \rVert -1)^{2}
+        \end{aligned}
+        $$
+
+        And for the other side, 
+
+        $$
+        \begin{aligned}
+            \lVert v - u \rVert ^{2} & =\lVert v \rVert ^{2}+\lVert u \rVert ^{2}-2\mathrm{Re}(\langle u,v \rangle ) \\
+            & = \lVert v \rVert ^{2} + 1 - 2 \mathrm{Re}(\langle u,v \rangle ) \\
+            & \ge \lVert v \rVert ^{2}+1-2\lVert u \rVert \lVert v \rVert \\
+            & =\lVert v \rVert ^{2}+1-2\lVert v \rVert \\
+            & =(\lVert v \rVert -1)^{2}
+        \end{aligned}
+        $$
+
+        To establish uniqueness, notice we have the following inequality: 
+
+        $$
+        \Re(\langle u,v \rangle ) \le \lvert \langle u,v \rangle  \rvert \le \lVert u \rVert \lVert v \rVert 
+        $$
+
+        The first inequality holds when $\lvert \langle u,v \rangle  \rvert $ is a positive real number, and the second one holds when $u$ and $v$ are scalar multiples of each other. Together, it implies that $u = \frac{v}{\lVert v \rVert }$. 
         
     \end{proof}
 
-    \item[15.] Suppose $u,v$ are nonzero vectors in $\R^2$. Prove that
-    \[ \langle u,v\rangle=\|u\|\,\|v\|\cos\theta, \]
-    where $\theta$ is the angle between $u$ and $v$ (thinking of $u$ and $v$ as arrows with initial point at the origin).
-    \par \emph{Hint:} Use the law of cosines on the triangle formed by $u$, $v$, and $u-v$.
-
-    \item[16.] The angle between two vectors (thought of as arrows with initial point at the origin) in $\R^2$ or $\R^3$ can be defined geometrically. However, geometry is not as clear in $\R^n$ for $n>3$. Thus the angle between two nonzero vectors $x,y\in\R^n$ is defined to be
-    \[ \arccos\frac{\langle x,y\rangle}{\|x\|\,\|y\|}, \]
-    where the motivation for this definition comes from Exercise 15. Explain why the Cauchy--Schwarz inequality is needed to show that this definition makes sense.
 
     \item[17.] Prove that
     \[ \left(\sum_{k=1}^n a_k b_k\right)^2 \le
        \left(\sum_{k=1}^n k a_k^2\right)\left(\sum_{k=1}^n \frac{b_k^2}{k}\right) \]
     for all real numbers $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$.
+
+    \begin{proof}
+        Choosing 
+
+        $$
+        \begin{aligned}
+            a & = (a_{1},\sqrt{ 2 }a_{2},\dots, \sqrt{ n }a_{n}) \\
+            b & = (b_{1},\frac{1}{\sqrt{ 2 }}b_{2},\dots,\frac{1}{\sqrt{ n }}b_{n})
+        \end{aligned}
+        $$
+
+        We can see clearly that 
+
+        $$
+        \begin{aligned}
+            \lvert \langle a,b \rangle  \rvert ^{2} & \leq \lVert a \rVert ^{2}\lVert b \rVert ^{2} \\
+            \left(\sum_{i=1}^{n} \sqrt{ i }a_{i} \frac{1}{\sqrt{ i }}b_{i}\right)^{2} & \leq \left( \sum_{i=1}^{n} (\sqrt{ i }a_{i})^{2} \right) \left(\sum_{i=1}^{n} (\frac{1}{\sqrt{ i }}b_{i})^{2}\right) \\
+            \left( \sum_{k=1}^{n} a_{k}b_{k} \right)^{2} & \leq \left(\sum_{k=1}^{n} ka_{k}^{2}\right)\left(\sum_{k=1}^{n} \frac{b_{k}^{2}}{k}\right)
+        \end{aligned}
+        $$
+
+
+    \end{proof}
 
     \item[18.] \begin{enumerate}
         \item[(a)] Suppose $f\colon [1,\infty)\to[0,\infty)$ is continuous. Show that
@@ -344,22 +400,180 @@
         \item[(b)] For which continuous functions $f\colon [1,\infty)\to[0,\infty)$ is the inequality in (a) an equality with both sides finite?
     \end{enumerate}
 
+    \begin{proof}
+        (a) 
+
+        We will use the following inner product:
+
+        $$
+        \langle f,g \rangle = \int_{1}^{\infty} f(x)g(x) \, dx 
+        $$
+
+        Consider $g(x) = x f(x)$ and $h(x) = \frac{1}{x}$. 
+
+        Using the Cauchy-Schwarz inequality: 
+
+        $$
+        \begin{aligned}
+            \lvert \langle g,h \rangle  \rvert ^{2} & = \left(\int_{1}^{\infty} g(x)h(x) \, dx \right)^{2} \\
+            & = \left(\int_{1}^{\infty} f(x) \, dx \right)^{2} \\
+            & \leq \lVert g \rVert^{2} \lVert h \rVert^{2} \\
+            & = \left(\int_{1}^{\infty} x^{2}(f(x))^{2} \, dx \right) \left(\int_{1}^{\infty} \frac{1}{x^{2}} \, dx \right) \\
+            & = \int_{1}^{\infty} x^{2}(f(x))^{2} \, dx 
+        \end{aligned}
+        $$
+
+        If the right hand side is infinite, the inequality is trivially true over the extended real number line. 
+
+        (b)
+
+        For Cauchy-Schwarz, it is equal when the two vectors are linearly dependent. So, there exists some $a \in \R$ such that 
+
+        $$
+        \begin{aligned}
+            g(x) & = ah(x) \\
+            xf(x) & = a\frac{1}{x} \\
+            f(x) & = \frac{a}{x^{2}}
+        \end{aligned}
+        $$
+
+        Since the codomain of $f$ has to remain positive, $a \ge 0$.
+
+
+    \end{proof}
+
     \item[19.] Suppose $v_1,\ldots,v_n$ is a basis of $V$ and $T\in\L(V)$. Prove that if $\lambda$ is an eigenvalue of $T$, then
     \[ |\lambda|^2\le\sum_{j=1}^n\sum_{k=1}^n |\M(T)_{j,k}|^2, \]
     where $\M(T)_{j,k}$ denotes the entry in row $j$, column $k$ of the matrix of $T$ with respect to the basis $v_1,\ldots,v_n$.
 
+
+    \begin{proof}
+        Consider some eigenvector $v \in V$, with a corresponding eigenvalue $\lambda \in \mathbb{F}$. Because $v_{1},\dots, v_{n}$ is a basis, there is some $a_{1},\dots, a_{n} \in \mathbb{F}$ such that 
+
+        $$
+        v = a_{1}v_{1} + \dots + a_{n}v_{n}
+        $$
+
+        Then, 
+
+        $$
+        Tv = \lambda v= \lambda a_{1}v_{1} + \dots + \lambda a_{n}v_{n}
+        $$
+
+        Let $A = \mathbb M(T)$. 
+
+        If we look at what the term for each basis vector goes to we see that 
+
+        $$
+        \lambda a_{j} = \sum_{k=1}^{n} A_{j,k}a_{k}
+        $$
+
+        That right term looks a lot like a dot product, and indeed if we say that $A_{j}, a \in \mathbb{F}^{n}$, where $A_{j} = (A_{j,1}, \dots, A_{j, n})$ and $a = (a_{1},\dots, a_{n})$, then we can write out the Cauchy-Schwarz inequality like so: 
+
+        $$
+        \begin{aligned}
+            |\lambda|^{2} |a_{j}|^{2} & = \lvert \lambda a_{j} \rvert ^{2}\\
+            & = \lvert \langle A_{j}, \bar a \rangle  \rvert ^{2} \\
+            & \leq \left(\sum_{k=1}^{n} \lvert A_{j,k} \rvert ^{2}\right)\left(\sum_{k=1}^{n} |a_{k}|^{2}\right)
+        \end{aligned}
+        $$
+
+        If we add together these inequalities for all $j \in \{ 1,\dots,n \}$, we get that
+
+        $$
+        \begin{aligned}
+            |\lambda|^{2}\sum_{j=1}^{n} |a_{j}|^{2} & \leq\left(\sum_{j=1}^{n} \sum_{k=1}^{n} \lvert A_{j,k} \rvert ^{2}\right)\left(\sum_{k=1}^{n} |a_{k}|^{2}\right) \\
+            \lvert \lambda \rvert ^{2} & \leq \sum_{j=1}^{n} \sum_{k=1}^{n} \lvert A_{j,k} \rvert ^{2}
+        \end{aligned}
+        $$
+
+        Of course, we know that 
+
+        $$
+        \sum_{j=1}^{n} \lvert a_{j} \rvert ^{2} \neq 0
+        $$
+
+        Because otherwise $v = 0$.
+    \end{proof}
+
     \item[20.] Prove that if $u,v\in V$, then $\bigl|\|u\|-\|v\|\bigr|\le \|u-v\|$.
     \par The inequality above is called the \emph{reverse triangle inequality}. For the reverse triangle inequality when $V=\C$, see Exercise 2 in Chapter 4.
+
+    \begin{proof}
+
+        $$
+        \mathrm{Re}(\langle u,v \rangle ) \leq \lvert \langle u,v \rangle  \rvert \leq \lVert u \rVert \lVert v \rVert 
+        $$
+
+        so 
+
+        $$
+        -2\mathrm{Re}(\langle u,v \rangle ) \geq -2\lVert u \rVert \lVert v \rVert 
+        $$
+
+        $$
+        \begin{aligned}
+            \lVert u - v \rVert ^{2} & = \lVert u \rVert ^{2} + \lVert v \rVert ^{2} - 2 \mathrm{Re}(\langle u,v \rangle ) \\
+            & \geq \lVert u \rVert ^{2} + \lVert v \rVert ^{2}-2\lVert u \rVert \lVert v \rVert \\
+            & = (\lVert u \rVert - \lVert v \rVert)^{2}
+        \end{aligned}
+        $$
+    \end{proof}
 
     \item[21.] Suppose $u,v\in V$ are such that
     \[ \|u\|=3,\qquad \|u+v\|=4,\qquad \|u-v\|=6. \]
     What number does $\|v\|$ equal?
 
-    \item[22.] Show that if $u,v\in V$, then
-    \[ \|u+v\|\,\|u-v\|\le \|u\|^2+\|v\|^2. \]
+    \begin{proof}
+        From the parallelogram equality, 
+
+        $$
+        \begin{aligned}
+            \lVert u + v \rVert ^{2} + \lVert u - v \rVert ^{2} &= 2(\lVert u \rVert ^{2} + \lVert v \rVert ^{2}) \\
+            \lVert v \rVert ^{2} & = \frac{\lVert u + v \rVert ^{2} + \lVert u - v \rVert ^{2}}{2} - \lVert u \rVert^{2} \\
+            \lVert v \rVert ^{2} & = 17 \\
+            \lVert v \rVert & = \sqrt{ 17 }
+        \end{aligned}
+        $$
+    \end{proof}
 
     \item[23.] Suppose $v_1,\ldots,v_m\in V$ are such that $\|v_k\|\le 1$ for each $k=1,\ldots,m$. Show that there exist $a_1,\ldots,a_m\in\{1,-1\}$ such that
     \[ \|a_1v_1+\cdots+a_mv_m\|\le\sqrt m. \]
+
+    \begin{proof}
+
+        Let's say we are on index $i$. Let $u = a_{1}v_{1} + \dots + a_{i-1}v_{i-1}$. 
+
+        One of the following is true: 
+
+        \begin{enumerate}
+            \item $\lVert u + v_{i} \rVert^{2} \leq \lVert u \rVert^{2} + 1$
+            \item $\lVert u - v_{i} \rVert ^{2} \leq \lVert u \rVert ^{2} + 1$
+        \end{enumerate}
+
+        We know that 
+        $$
+        \begin{aligned}
+            \lVert u + v_{i} \rVert^{2} &= \lVert u \rVert^{2} + \lVert v_{i} \rVert^{2} + 2 \mathrm{Re}(\langle u,v_{i} \rangle ) \\
+            & \leq \lVert u \rVert ^{2} + 1 + 2 \mathrm{Re}(\langle u,v_{i} \rangle )
+        \end{aligned}
+        $$
+
+        In a similiar way, 
+        $$
+        \lVert u - v_{i} \rVert^{2} \leq \lVert u \rVert ^{2} + 1 - 2\mathrm{Re}(\langle u,v_{i} \rangle )
+        $$
+
+        Therefore, no matter if $\mathrm{Re}(\langle u,v_{i} \rangle )$ is positive or negative, at least one of 
+        \begin{enumerate}
+            \item $\lVert u + v_{i} \rVert^{2} \leq \lVert u \rVert^{2} + 1$
+            \item $\lVert u - v_{i} \rVert ^{2} \leq \lVert u \rVert ^{2} + 1$
+        \end{enumerate}
+
+        will be true. 
+
+        At every index, choose $a_{i}$ such that the total norm squared increases by at most one. Across all $m$ indicies, the sum will be at most $m$. 
+    \end{proof}
 
     \item[24.] Prove or give a counterexample: If $\|\cdot\|$ is the norm associated with an inner product on $\R^2$, then there exists $(x,y)\in\R^2$ such that $\|(x,y)\|\ne\max\{|x|,|y|\}$.
 

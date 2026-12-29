@@ -48,7 +48,7 @@ I am quite rusty after the college app grind, so many of these problems required
     \]
 
     \begin{proof}
-        Because $T$ is diagonalizable, there exists a basis of $V$, $v_1, \dots, v_n$, such that $A = \M(T)$ is a diagonal matrix. Consider $v_j$ for $j \in \{1, \dots, n\}$. Because $A$ is a diagonal matrix, $Tv_j = \lambda v_j$ for some $\lambda \in F$. If $\lambda = 0$, then $v_j$ is an element of the null space of $T$. If $\lambda \ne 0$, then $v_j$ is in the range of $T$ because $T(\frac 1 \lambda v_j) = v_j$. If we add the subspaces together, then all the basis vectors will be contained in this subspace, so $V = \null T + \range T$. Furthermore, $\dim \null T + \dim \range T = \dim V = n$ by the fundamental theorem of linear maps. Thus, $V = \null T \oplus \range T$.
+        Because $T$ is diagonalizable, there exists a basis of $V$, $v_1, \dots, v_n$, such that $A = \M(T)$ is a diagonal matrix. Consider $v_j$ for $j \in \{1, \dots, n\}$. Because $A$ is a diagonal matrix, $Tv_j = \lambda v_j$ for some $\lambda \in F$. If $\lambda = 0$, then $v_j$ is an element of the null space of $T$. If $\lambda \ne 0$, then $v_j$ is in the range of $T$ because $T(\frac 1 \lambda v_j) = v_j$. If we add the subspaces together, then all the basis vectors will be contained in this subspace, so $V = \text{null } T + \range T$. Furthermore, $\dim \text{null } T + \dim \range T = \dim V = n$ by the fundamental theorem of linear maps. Thus, $V = \text{null } T \oplus \range T$.
     \end{proof}
     \item[5] Suppose $V$ is a finite-dimensional complex vector space and $T \in \L(V)$. Prove that $T$ is diagonalizable if and only if
     \[
@@ -59,9 +59,9 @@ I am quite rusty after the college app grind, so many of these problems required
     \begin{proof}
         $\implies$ Suppose that $T$ is diagonalizable. Then, for some basis $v_1, \dots, v_n$ such that $A = \M(T)$ is diagonal. Now consider some $\lambda \in F$. $I$ itself is a diagonal matrix, so $A - \lambda I$ is a diagonal matrix. But this is a diagonal representation of $T - \lambda I$, so $T - \lambda I$ is diagonalizable. By exercise 3, if $T - \lambda I$ is diagonalizable then 
 
-        $$V = \null(T - \lambda I) \oplus \range(T - \lambda I)$$
+        $$V = \text{null }(T - \lambda I) \oplus \range(T - \lambda I)$$
 
-        $\impliedby$ Suppose that $V = \null(T - \lambda I) \oplus \range(T - \lambda I)$ for every $\lambda \in \C$. We apply induction on $\dim V$. 
+        $\impliedby$ Suppose that $V = \text{null }(T - \lambda I) \oplus \range(T - \lambda I)$ for every $\lambda \in \C$. We apply induction on $\dim V$. 
 
         Base case: When $\dim V = 0$, the only map is the zero map. The zero map is diagonalizable.
 
@@ -74,44 +74,44 @@ I am quite rusty after the college app grind, so many of these problems required
             Consider the basis $v_1, \dots, v_n$ where $A = \M(T)$ is a diagonal matrix. Then, because $I$ itself is also a diagonal matrix, $A - \lambda I$ is also diagonal. This is a matrix representation of $T - \lambda I$ over our basis, so $T - \lambda I$ is diagonalizable.
         \end{proof}
 
-        Inductive case: Suppose that we are given linear map $T$ and our theorem holds for all dimensions less than $\dim V$. Because $\F = \C$, and $\dim V > 0$, we know that $T$ has at least one eigenvalue, $\lambda_1$. Because $\lambda_1$ is an eigenvalue of $T$, $\dim \null(T - \lambda_1 I) > 0$, so by the fundamental theorem of linear maps, $\dim \range(T - \lambda_1 I) < \dim V$. 
+        Inductive case: Suppose that we are given linear map $T$ and our theorem holds for all dimensions less than $\dim V$. Because $\F = \C$, and $\dim V > 0$, we know that $T$ has at least one eigenvalue, $\lambda_1$. Because $\lambda_1$ is an eigenvalue of $T$, $\dim \text{null }(T - \lambda_1 I) > 0$, so by the fundamental theorem of linear maps, $\dim \range(T - \lambda_1 I) < \dim V$. 
 
         \begin{lemma*}
             Suppose that $V$ is a finite dimensional complex vector space, $T \in \L(V)$, and that 
-            $$V = \null(T - \lambda I) \oplus \range(T - \lambda I)$$
+            $$V = \text{null }(T - \lambda I) \oplus \range(T - \lambda I)$$
             for any $\lambda \in \C$. 
 
             Then, for any subspace $U$ of $V$ that is invariant over $T$, 
 
-            $$U = \null(T_{|U} - \lambda I) \oplus \range(T_{|U} - \lambda I)$$
+            $$U = \text{null }(T_{|U} - \lambda I) \oplus \range(T_{|U} - \lambda I)$$
             for all $\lambda \in \C$.
         \end{lemma*}
 
         \begin{proof}
             Suppose we are given $\lambda \in \C$.
             To establish that 
-            $$U = \range(T_{|U} - \lambda I) \oplus \null(T_{|U} - \lambda I)$$
+            $$U = \range(T_{|U} - \lambda I) \oplus \text{null }(T_{|U} - \lambda I)$$
 
-            it suffices to show that $\range (T_{|U} - \lambda I) \cap \null (T_{|U} - \lambda I) = \{0\}$. Because 
+            it suffices to show that $\range (T_{|U} - \lambda I) \cap \text{null } (T_{|U} - \lambda I) = \{0\}$. Because 
             \begin{align*}
                 \range (T_{|U} - \lambda I) &\subseteq \range(T - \lambda I) \\
-                \null (T_{|U} - \lambda I) &\subseteq \null(T - \lambda I)
+                \text{null } (T_{|U} - \lambda I) &\subseteq \text{null }(T - \lambda I)
             \end{align*}
-            If some element $u \in U$ was in $\range (T_{|U} - \lambda I) \cap \null (T_{|U} - \lambda I)$, it would also have to be in $\range T \cap \null T$, which of course contains only 0. Thus, $U = \range (T_{|U} - \lambda I) \oplus \null (T_{|U} - \lambda I)$, as desired.
+            If some element $u \in U$ was in $\range (T_{|U} - \lambda I) \cap \text{null } (T_{|U} - \lambda I)$, it would also have to be in $\range T \cap \text{null } T$, which of course contains only 0. Thus, $U = \range (T_{|U} - \lambda I) \oplus \text{null } (T_{|U} - \lambda I)$, as desired.
         \end{proof}
 
         Consider the map $S = T - \lambda_1 I$. Of course, $\range S$ is $S$-invariant, because by definition for all $u \in \range S$, $Su \in \range S$. $S$ also satisfies the hypothesis of the theorem since for all $\lambda \in \C$, 
 
         \begin{align*}
-            V &= \range(T - (\lambda_1 + \lambda)I) \oplus \null(T - (\lambda_1 + \lambda)I) \\
-            &= \range(S - \lambda I) \oplus \null(S - \lambda I)
+            V &= \range(T - (\lambda_1 + \lambda)I) \oplus \text{null }(T - (\lambda_1 + \lambda)I) \\
+            &= \range(S - \lambda I) \oplus \text{null }(S - \lambda I)
         \end{align*}
         of course, since $\lambda_1 + \lambda \in \C$. Now we can use our 2nd lemma, concluding that 
 
-        $$\range S = \range(S_{|\range S} - \lambda I) \oplus \null(S_{|\range S} - \lambda I)$$
+        $$\range S = \range(S_{|\range S} - \lambda I) \oplus \text{null }(S_{|\range S} - \lambda I)$$
         for all $\lambda \in C$. This, finally satisfies the inductive hypothesis, and we can conclude that $S_{|\range S}$ is diagonalizable. 
 
-        Now we show that $S$, too, is diagonalizable. Consider a basis for $\range S$ such that the matrix $A_{|\range S} = \M(S_{|\range S})$ is diagonal. Next, consider any basis of $\null S$. Combining these two bases creates a basis for $V$, because $V = \range S \oplus \null S$. If we consider $A = \M(S)$, because all the basis vectors of $\null S$ go to zero, we have just added a bunch of zero rows/columns to the matrix, so it stays diagonal. Since $S$ is diagonalizable, by the first lemma, $T$ is diagonalizable as well. 
+        Now we show that $S$, too, is diagonalizable. Consider a basis for $\range S$ such that the matrix $A_{|\range S} = \M(S_{|\range S})$ is diagonal. Next, consider any basis of $\text{null } S$. Combining these two bases creates a basis for $V$, because $V = \range S \oplus \text{null } S$. If we consider $A = \M(S)$, because all the basis vectors of $\text{null } S$ go to zero, we have just added a bunch of zero rows/columns to the matrix, so it stays diagonal. Since $S$ is diagonalizable, by the first lemma, $T$ is diagonalizable as well. 
 
 
     \end{proof}
@@ -123,7 +123,7 @@ I am quite rusty after the college app grind, so many of these problems required
         
         $$\dim E(\lambda_1, T) + \dots + \dim E(\lambda_m, T) \le \dim V$$. 
 
-        Since an eigenspace (which corresponds to an \emph{actual} eigenvalue) must have at least one dimension, we can fit at most one more eigenvalue in there other than 8. A map, $T$, is invertible if and only if $\null T = \{0\}$. Unfortunately, if $\null(T - 2I) \neq \{0\}$, then 2 is an eigenvalue for $T$, and if $\null(T - 6I) \neq \{0\}$, then 6 is an eigenvalue for $T$. We can only have one more, so only one of those two propositions can be true, so one of them must be invertible! 
+        Since an eigenspace (which corresponds to an \emph{actual} eigenvalue) must have at least one dimension, we can fit at most one more eigenvalue in there other than 8. A map, $T$, is invertible if and only if $\text{null } T = \{0\}$. Unfortunately, if $\text{null }(T - 2I) \neq \{0\}$, then 2 is an eigenvalue for $T$, and if $\text{null }(T - 6I) \neq \{0\}$, then 6 is an eigenvalue for $T$. We can only have one more, so only one of those two propositions can be true, so one of them must be invertible! 
     \end{proof}
 
     \item[10] Find $R,T \in \L(\F^4)$ such that $R$ and $T$ each have $2,6,7$ as eigenvalues, $R$ and $T$ have no other eigenvalues, and there does not exist an invertible operator $S$ such that $R=S^{-1}TS$.
@@ -183,7 +183,7 @@ I am quite rusty after the college app grind, so many of these problems required
 
         Because $T$ is upper-triangular, its only eigenvalues are along the diagonal, being 6 and 7. It suffices to show that $\dim E(6, T) + \dim E(7, T) = 2$, since the sum of the dimensions of the eigenspaces must be equal to the dimension of the vector space in order for a map to be diagonalizable. 
         
-        We know that $\dim E(6, T) = \dim \null(T - 6I)$. 
+        We know that $\dim E(6, T) = \dim \text{null }(T - 6I)$. 
 
         $$T - 6I = \begin{pmatrix}
             0 & 1 & 0 \\
@@ -193,7 +193,7 @@ I am quite rusty after the college app grind, so many of these problems required
 
         The dimension of the null space here is obviously one. 
 
-        We know that $\dim E(7, T) = \dim \null(T - 7I)$. 
+        We know that $\dim E(7, T) = \dim \text{null }(T - 7I)$. 
 
         $$T - 7I = \begin{pmatrix}
             -1 & 1 & 0 \\
@@ -214,7 +214,7 @@ I am quite rusty after the college app grind, so many of these problems required
     \begin{proof}
         Notice that if there were more than 2 eigenvalues, the sum of the dimensions of the eigenspaces would have to be 3, making $T$ diagonalizable. Therefore, 6 and 7 are the only eigenvalues. 
 
-        If $T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3)$, then $(T - 8I)(z_1, z_2, z_3) = (6, 7, 13)$. We know that $T - 8I$ is surjective because 8 is not an eigenvalue (and therefore $\null(T - 8I) = \{0\}$). So $T - 8I$ can produce any vector we want, including $(6, 7, 13)$.
+        If $T(z_1, z_2, z_3) = (6 + 8z_1, 7 + 8z_2, 13 + 8z_3)$, then $(T - 8I)(z_1, z_2, z_3) = (6, 7, 13)$. We know that $T - 8I$ is surjective because 8 is not an eigenvalue (and therefore $\text{null }(T - 8I) = \{0\}$). So $T - 8I$ can produce any vector we want, including $(6, 7, 13)$.
     \end{proof}
 \item[13] Suppose $A$ is a diagonal matrix with distinct entries on the diagonal and $B$ is a matrix of the same size as $A$. Show that $AB=BA$ if and only if $B$ is a diagonal matrix.
     
@@ -253,7 +253,7 @@ I am quite rusty after the college app grind, so many of these problems required
             \end{align*}
             Where all $\lambda_i$ are distinct. 
 
-            No $\lambda_i = 0$, because we know that $T$ is invertible, therefore we also know that $\null T = \{0\}$, so there is no eigenvalue of 0.
+            No $\lambda_i = 0$, because we know that $T$ is invertible, therefore we also know that $\text{null } T = \{0\}$, so there is no eigenvalue of 0.
 
             Let $q(z) = p(z^k)$ Notice that $q(T) = p(T^k) = 0$. Therefore, $q$ is a polynomial multiple of the minimal polynomial of $T$. Each of the factors of $q$ is of the form $(z^k - \lambda_i)$, which can be factored into $k$ different roots of unity. Because all $\lambda_i$ are unique, we can factor $q$ into all distinct linear factors. Therefore the minimal polynomial of $T$ also has all distinct linear factors. Therefore, $T$ is diagonalizable. 
             
@@ -301,7 +301,7 @@ I am quite rusty after the college app grind, so many of these problems required
 
         Forms a basis of $V$. Therefore, we can produce any linear transformation we want. 
 
-        $T_{i,j}$ is also diagonalizable. Because it sends all basis vectors except for one to 0, $\dim \null T = \dim E(0, T) = n - 1$. Additionally it has an eigenvalue of 1 because 
+        $T_{i,j}$ is also diagonalizable. Because it sends all basis vectors except for one to 0, $\dim \text{null } T = \dim E(0, T) = n - 1$. Additionally it has an eigenvalue of 1 because 
 
         $$T_{i,j}(v_i + v_j) = v_i + v_j$$
         
@@ -335,7 +335,7 @@ I am quite rusty after the college app grind, so many of these problems required
         \item[(b)] Find the eigenvalues of $T$.
 
         \begin{proof}
-            We need to find some $\lambda \in R$ such that $\dim \null(T - \lambda I) \ne 0$. Let's take a look. 
+            We need to find some $\lambda \in R$ such that $\dim \text{null }(T - \lambda I) \ne 0$. Let's take a look. 
 
             \begin{align*}
                 (T - \lambda I)(x, y) = (y - \lambda x, x + (1 - \lambda)y) \\
