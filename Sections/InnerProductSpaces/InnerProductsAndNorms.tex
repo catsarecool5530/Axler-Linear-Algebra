@@ -327,7 +327,7 @@
         \begin{aligned}
             \lvert \langle u,v \rangle  \rvert & \le \lVert u \rVert \lVert v \rVert \\
             \mathrm{Re}(\langle u,v \rangle) & \le \lVert u \rVert \lVert v \rVert \\
-            -2\mathrm{Re}(\langle u,v \rangle ) & \ge -2\lVert u \rVert \lVert v \rVert 
+            -2\mathrm{Re}(\langle u,v \rangle ) & \ge -2\lVert u \rVert \lVert v \rVert
         \end{aligned}
         $$
 
@@ -345,7 +345,7 @@
 
         And for the other side, 
 
-        $$
+        \[
         \begin{aligned}
             \lVert v - u \rVert ^{2} & =\lVert v \rVert ^{2}+\lVert u \rVert ^{2}-2\mathrm{Re}(\langle u,v \rangle ) \\
             & = \lVert v \rVert ^{2} + 1 - 2 \mathrm{Re}(\langle u,v \rangle ) \\
@@ -353,13 +353,13 @@
             & =\lVert v \rVert ^{2}+1-2\lVert v \rVert \\
             & =(\lVert v \rVert -1)^{2}
         \end{aligned}
-        $$
+        \]
 
         To establish uniqueness, notice we have the following inequality: 
 
-        $$
-        \Re(\langle u,v \rangle ) \le \lvert \langle u,v \rangle  \rvert \le \lVert u \rVert \lVert v \rVert 
-        $$
+        
+
+        $$\Re(\langle u,v \rangle ) \le \lvert \langle u,v \rangle  \rvert \le \lVert u \rVert \lVert v \rVert $$
 
         The first inequality holds when $\lvert \langle u,v \rangle  \rvert $ is a positive real number, and the second one holds when $u$ and $v$ are scalar multiples of each other. Together, it implies that $u = \frac{v}{\lVert v \rVert }$. 
         
@@ -577,22 +577,233 @@
 
     \item[24.] Prove or give a counterexample: If $\|\cdot\|$ is the norm associated with an inner product on $\R^2$, then there exists $(x,y)\in\R^2$ such that $\|(x,y)\|\ne\max\{|x|,|y|\}$.
 
+    \begin{proof}
+        True. We give a proof by contradiction. Suppose that $\lVert \cdot \rVert $ was a norm associated with an inner product such that $\lVert (x, y) \rVert = \max \{ \lvert x \rvert , \lvert y \rvert  \}$ for all $(x, y) \in \mathbb{R}^{2}$. This norm does not satisfy the parallelogram equality. As shown by $v = (1,0)$ and $u = (0,1)$. 
+
+        $$
+        \begin{aligned}
+            \lVert u + v \rVert ^{2} + \lVert u - v \rVert ^{2} & = 2 \\
+            & \neq 2(\lVert u \rVert ^{2}+\lVert v \rVert ^{2}) \\
+            & =4
+        \end{aligned}
+        $$
+
+        Thus, there cannot be an inner product associated with this norm. 
+
+
+    \end{proof}
     \item[25.] Suppose $p>0$. Prove that there is an inner product on $\R^2$ such that the associated norm is given by
     \[ \|(x,y)\|=\bigl(|x|^p+|y|^p\bigr)^{1/p} \]
     for all $(x,y)\in\R^2$ if and only if $p=2$.
 
+    \begin{proof}
+        Consider $u = (1,0)$ and $v = (0,1)$. We show that for these points, $p = 2$ is the only value of $p$ that satisfies the parallelogram equality. 
+
+        $$
+        \begin{aligned}
+            \lVert u + v \rVert ^{2} + \lVert u - v \rVert ^{2} & = 2(1^{p} + 1^{p})^{\frac{2}{p}} \\
+            & = 2 \cdot 2^{\frac{2}{p}}
+        \end{aligned}
+        $$
+
+        and we also have 
+
+        $$
+        \begin{aligned}
+            2(\lVert u \rVert ^{2} + \lVert v \rVert ^{2}) & = 2(1 + 1) \\
+            & = 4
+        \end{aligned}
+        $$
+
+        So, to satisfy the parallelogram equality, 
+
+        $$
+        2^{\frac{2}{p}} = 2
+        $$
+
+        Of course, $p = 2$. 
+
+        Obviously, $p = 2$ forms the ``standard'' norm. 
+    \end{proof}
+
     \item[26.] Suppose $V$ is a real inner product space. Prove that
-    \[ \langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2}{4} \]
+    \[\langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2}{4} \]
     for all $u,v\in V$.
+
+    
+
+    \begin{proof}
+        \[
+        \begin{aligned}
+            \lVert u + v \rVert ^{2} & = \lVert u \rVert ^{2}+\lVert v \rVert ^{2} + 2\mathrm{Re}(\langle u,v \rangle ) \\
+            \lVert u - v \rVert ^{2} & = \lVert u \rVert ^{2} + \lVert v \rVert ^{2} - 2 \mathrm{Re}(\langle u,v \rangle ) \\
+            \lVert u + v \rVert ^{2} -\lVert u-v \rVert ^{2} & = 4\mathrm{Re}(\langle u,v \rangle ) \\
+            \mathrm{Re}(\langle u,v \rangle ) & =\frac{\lVert u+v \rVert^{2}-\lVert u-v \rVert ^{2} }{4}
+        \end{aligned}
+        \]
+
+        If $V$ is a real inner product space, $\mathrm{Re}(\langle u,v \rangle ) = \langle u,v \rangle $. 
+    \end{proof}
 
     \item[27.] Suppose $V$ is a complex inner product space. Prove that
     \[ \langle u,v\rangle=\frac{\|u+v\|^2-\|u-v\|^2+\|u+iv\|^2\,i-\|u-iv\|^2\,i}{4} \]
     for all $u,v\in V$.
 
+    \begin{proof}
+        See exercise 26 for a proof that 
+
+        $$
+        \mathrm{Re}(\langle u,v \rangle ) = \frac{\lVert u + v \rVert ^{2} - \lVert u -v \rVert ^{2}}{4}
+        $$
+
+        Now let us turn our attention to the second half of the expression. 
+
+        $$
+        \begin{aligned}
+            \lVert u + iv \rVert ^{2} & = \lVert u \rVert ^{2} + \lVert v \rVert ^{2} + 2 \mathrm{Re}(\langle u,iv \rangle ) \\
+            & = \lVert u \rVert ^{2} + \lVert v \rVert ^{2} + 2 \mathrm{Re}(-i\langle u,v \rangle ) \\
+            & = \lVert u \rVert ^{2} + \lVert v \rVert ^{2} + 2 \mathrm{Im}(\langle u,v \rangle )
+        \end{aligned}
+        $$
+
+        and similiarly, 
+
+        $$
+        \lVert u - iv \rVert^{2} = \lVert u \rVert ^{2}+\lVert v \rVert ^{2} - 2 \mathrm{Im}(\langle u,v \rangle )
+        $$
+
+        Then subtracting the two and dividing by four yields the imaginary part of $\langle u,v \rangle $, and after putting it properly in the $i$ place by multiplying by $i$, the total sum then will be $\langle u,v \rangle $. 
+    \end{proof}
+
     \item[28.] A \emph{norm} on a vector space $U$ is a function
     \[ \|\cdot\|\colon U\to[0,\infty) \]
     such that $\|u\|=0$ if and only if $u=0$, $\|\alpha u\|=|\alpha|\|u\|$ for all $\alpha\in\F$ and all $u\in U$, and $\|u+v\|\le \|u\|+\|v\|$ for all $u,v\in U$. Prove that a norm satisfying the parallelogram equality comes from an inner product (in other words, show that if $\|\cdot\|$ is a norm on $U$ satisfying the parallelogram equality, then there is an inner product $\langle \cdot,\cdot\rangle$ on $U$ such that $\|u\|=\langle u,u\rangle^{1/2}$ for all $u\in U$).
 
+    \begin{proof}
+        Let's define our inner product as: 
+        $$
+        \langle u,v\rangle:=\frac{\|u+v\|^2-\|u-v\|^2+\|u+iv\|^2\,i-\|u-iv\|^2\,i}{4}
+        $$
+
+
+        We also have 
+        $$
+        \lVert v \rVert ^{2} = \langle v,v \rangle 
+        $$
+        But it remains to be shown that this supposed inner product actually satisfies the rules for one. 
+
+        So lets do that. 
+
+        But first, lets show the relationship of the norm and inner product is as we expect. 
+
+        $$
+        \begin{aligned}
+        \langle v,v \rangle & =\frac{1}{4}(\lVert 2v \rVert ^{2} + i(\lVert (1 + i) v\rVert^{2} - \lVert (1 - i)v \rVert^{2} )) \\
+        & =\frac{1}{4}(4\lVert v \rVert ^{2} + i(2\lVert v \rVert ^{2} - 2 \lVert v \rVert ^{2})) \\
+        & = \lVert v \rVert ^{2}
+        \end{aligned}
+        $$
+
+        \begin{enumerate}
+            \item Positivity 
+            
+            $$
+            \langle v,v \rangle = \lVert v \rVert ^{2} \geq 0
+            $$
+
+            \item Definiteness 
+            
+            $\lVert u \rVert = 0$ if and only if $u = 0$, which also implies that $\lVert u \rVert ^{2} = \langle u,u \rangle = 0$ if and only if $u = 0$. 
+
+
+            \item Conjugate symmetry 
+            
+            First, note that $\lVert u - v \rVert = \lVert v - u \rVert $ and that $\lVert u + vi \rVert  = \lVert v - ui \rVert $. Because multiplying the inside by 1 or $i$ doesn't change the magnitude of the norm. 
+
+            $$
+            \begin{aligned}
+                \overline{\langle u,v \rangle } & = \frac{1}{4}(\lVert u + v \rVert ^{2} - \lVert u - v \rVert ^{2} - i(\lVert u + vi \rVert^{2} - \lVert u - vi \rVert^{2} )) \\
+                & =\frac{1}{4}(\lVert v + u \rVert ^{2} - \lVert v - u \rVert ^{2} + i(\lVert v + ui\rVert^{2} - \lVert v - ui \rVert^{2}  )) \\
+                & = \langle v, u \rangle 
+            \end{aligned}
+            $$
+
+            \item Additivity in first slot 
+            
+            Because 
+
+            $$
+            \begin{aligned}
+                \langle u,v\rangle & =\frac{\|u+v\|^2-\|u-v\|^2+\|u+iv\|^2\,i-\|u-iv\|^2\,i}{4} \\
+                \langle u,w \rangle + \langle v,w \rangle & = \frac{1}{4}(\lVert u + w \rVert ^{2} - \lVert u - w \rVert^{2} + \lVert v+w \rVert ^{2} - \lVert v - w \rVert ^{2} + \\
+                & i(\lVert u + iw \rVert^{2} - \lVert u - iw \rVert ^{2} + \lVert v + iw \rVert ^{2} - \lVert v - iw \rVert ^{2})) \\
+                & = \frac{1}{8}(\lVert u + v + 2w \rVert^{2} - \lVert u + v - 2w \rVert^{2} + \\
+                &i(\lVert v + u + 2iw \rVert ^{2} - \lVert v + u - 2iw \rVert^{2} )) \\
+                & = \frac{1}{2} \langle u + v, 2w \rangle \\
+                & = \langle u + v, w \rangle 
+            \end{aligned}
+            $$
+
+            The last step requires homogeneity, but we can side step it like so: 
+
+            Supposing $v = 0$, 
+            $$
+            \begin{aligned}
+                \langle u,w \rangle + \langle v,w \rangle & = \frac{1}{2} \langle u + v, 2w \rangle \\
+                \langle u,w \rangle & = \frac{1}{2}\langle u,2w \rangle 
+            \end{aligned}
+            $$
+            and we don't actually need it. 
+            
+            \item Homogeneity in first slot 
+            
+            Goodness, I am not analysis-brained enough for this. 
+
+            Used a hint here, and I know that there are a bunch of cases: 
+
+            \begin{enumerate}
+                \item Integer Scalars 
+                
+                That is, $\langle n u, v \rangle = n \langle u,v \rangle $ for all $n \in \mathbb{Z}$.
+                
+                This is easy. 
+
+                Additivity implies subtraction: 
+
+                $$
+                \begin{aligned}
+                    0 & = \langle 0,v \rangle \\
+                    0 & = \langle u + (-u), v \rangle \\
+                    0 & = \langle u,v \rangle + \langle -u,v \rangle \\
+                    -\langle u,v \rangle & = \langle -u, v \rangle 
+                \end{aligned}
+                $$
+
+                So, we can repeatedly add or subtract $\langle u,v \rangle $ to get any $n \in \mathbb{Z}$ that we desire. 
+
+                \item Rational Scalars 
+                
+                Suppose $n \in \mathbb{Z}, n \neq 0$. Then 
+
+                $$
+                \begin{aligned}
+                    \langle u,v \rangle & = \langle \frac{n}{n} u, v \rangle \\
+                    & = n \langle \frac{1}{n}u, v \rangle \\
+                    \frac{1}{n}\langle u,v \rangle & =\langle \frac{1}{n}u,v \rangle 
+                \end{aligned}
+                $$
+
+                Combining this with the integer scalars, we see that $\langle \frac{p}{q}u, v \rangle = \frac{p}{q}\langle u,v \rangle $ for any $\frac{p}{q} \in \mathbb{Q}$. 
+
+                \item Real scalars 
+                
+            \end{enumerate}
+            
+            
+        \end{enumerate}
+        
+
+    \end{proof}
     \item[29.] Suppose $V_1,\ldots,V_m$ are inner product spaces. Show that the equation
     \[ \langle (u_1,\ldots,u_m),(v_1,\ldots,v_m)\rangle=\langle u_1,v_1\rangle+\cdots+\langle u_m,v_m\rangle \]
     defines an inner product on $V_1\times\cdots\times V_m$.
