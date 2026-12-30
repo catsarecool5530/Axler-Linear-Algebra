@@ -797,6 +797,95 @@
 
                 \item Real scalars 
                 
+                First I have to prove the reverse triangle inequality without Cauchy-Schwarz. 
+
+                \begin{lemma*}
+                    $$
+                    \lvert \lVert u \rVert -\lVert v \rVert  \rvert \leq \lVert u - v \rVert 
+                    $$
+                \end{lemma*}
+
+                \begin{proof}
+                    Due to the triangle inequality, 
+
+                    $$
+                    \begin{aligned}
+                    \lVert u - v + v\rVert & \leq \lVert u - v\rVert + \lVert v \rVert \\
+                    \lVert u \rVert - \lVert v \rVert & \leq \lVert u - v \rVert \\
+                    \lVert v - u + u \rVert & \leq \lVert v - u \rVert + \lVert u \rVert \\
+                    \lVert v \rVert - \lVert u \rVert  & \leq \lVert u - v \rVert 
+                    \end{aligned}
+                    $$
+
+                    Together these imply that 
+
+                    $$
+                    \lvert \lVert u \rVert - \lVert v \rVert  \rvert \leq \lVert u - v \rVert 
+                    $$
+
+                    Since $\lvert \lVert u \rVert - \lVert v \rVert  \rvert $ either equals $\lVert u \rVert  - \lVert v \rVert $ or $\lVert v \rVert - \lVert u \rVert $
+                \end{proof}
+
+                Suppose $\lambda \in \mathbb{R}$
+
+                Consider the sequence of rational numbers $(q_{n})$ which converges to $\lambda$. 
+
+                We know that 
+
+                $$
+                \langle q_{n}u, v \rangle = q_{n}\langle u,v \rangle 
+                $$
+
+                The right side clearly converges to $\lambda \langle u,v \rangle $. 
+
+                To show the left side converges to $\langle \lambda u,v \rangle $, consider the reverse triangle inequality. Given $w \in V$,
+
+                $$
+                \begin{aligned}
+                    \lvert \lVert \lambda u + w \rVert - \lVert q_{n}u + w \rVert  \rvert & \leq \lVert (\lambda u + w) - (q_{n}u + w) \rVert \\
+                    & = \lVert \lambda u - q_{n}u \rVert \\
+                    & =\lvert \lambda - q_{n} \rvert \lVert u \rVert \\
+                    & \to 0
+                \end{aligned}
+                $$
+
+                Therefore, $\lVert q_{n}u + w \rVert \to \lVert \lambda u + w \rVert $. Look at our inner product definition: 
+
+                $$
+                \begin{aligned}
+                    \langle q_{n}u, v \rangle & =\frac{1}{4}(\lVert q_{n}u + v \rVert^{2} - \lVert q_{n}u - v \rVert^{2} + i(\lVert q_{n}u + iv \rVert^{2} - \lVert q_{n}u - iv\rVert^{2} )) \\
+                    & \to \frac{1}{4}(\lVert \lambda u + v \rVert ^{2} - \lVert \lambda u - v \rVert ^{2} + i(\lVert \lambda u + iv \rVert ^{2} - \lVert \lambda u - iv \rVert ^{2})) \\
+                    & = \langle \lambda u, v \rangle 
+                \end{aligned}
+                $$
+
+                \item Complex scalars 
+                
+                Multiplying the inside of a norm by $1, -1, i, -i$ does not change the value because they all have an absolute value of 1. 
+                
+                $$
+                \begin{aligned}
+                    \langle iu,v \rangle & = \frac{1}{4}(\lVert ui + v \rVert ^{2}- \lVert ui - v \rVert^{2} + i(\lVert ui + iv \rVert ^{2} - \lVert ui - iv \rVert ^{2})) \\
+                    & = \frac{1}{4}(\lVert u - vi \rVert^{2} - \lVert u + vi \rVert ^{2} + i(\lVert u + v \rVert ^{2} - \lVert u - v \rVert ^{2})) \\
+                    & = \frac{i}{4}(\lVert u + v \rVert ^{2} - \lVert u -v \rVert ^{2} + i(\lVert u + vi \rVert^{2} - \lVert u - vi \rVert^{2} )) \\
+                    & =i \langle u,v \rangle 
+                \end{aligned}
+                $$
+
+                Then for some $z \in \mathbb{C}, z = a + bi$ for $a, b \in \mathbb{R}$, 
+
+                $$
+                \begin{aligned}
+                    \langle zu, v \rangle & = \langle (a + bi)u, v \rangle \\
+                    & =\langle au, v \rangle + \langle biu,v \rangle \\
+                    & =\langle au,v \rangle +b\langle iu,v \rangle \\
+                    & =a\langle u,v \rangle +bi\langle u,v \rangle \\
+                    & =(a + bi)\langle u,v \rangle \\
+                    & =z\langle u,v \rangle 
+                \end{aligned}
+                $$
+
+                
             \end{enumerate}
             
             
@@ -804,50 +893,49 @@
         
 
     \end{proof}
-    \item[29.] Suppose $V_1,\ldots,V_m$ are inner product spaces. Show that the equation
-    \[ \langle (u_1,\ldots,u_m),(v_1,\ldots,v_m)\rangle=\langle u_1,v_1\rangle+\cdots+\langle u_m,v_m\rangle \]
-    defines an inner product on $V_1\times\cdots\times V_m$.
-    \par In the expression above on the right, for each $k=1,\ldots,m$, the inner product $\langle u_k,v_k\rangle$ denotes the inner product on $V_k$. Each of the spaces $V_1,\ldots,V_m$ may have a different inner product, even though the same notation is used here.
-
-    \item[30.] Suppose $V$ is a real inner product space. For $u,v,w,x\in V$, define
-    \[ \langle u+iv,w+ix\rangle_{\C}=\langle u,w\rangle+\langle v,x\rangle+(\langle v,w\rangle-\langle u,x\rangle)i. \]
-    \begin{enumerate}
-        \item[(a)] Show that $\langle \cdot,\cdot\rangle_{\C}$ makes $V_{\C}$ into a complex inner product space.
-        \item[(b)] Show that if $u,v\in V$, then
-        \[ \langle u,v\rangle_{\C}=\langle u,v\rangle \quad\text{and}\quad \|u+iv\|_{\C}^2=\|u\|^2+\|v\|^2. \]
-    \end{enumerate}
-    See Exercise 8 in Section 1B for the definition of the complexification $V_{\C}$.
 
     \item[31.] Suppose $u,v,w\in V$. Prove that
     \[ \left\|w-\tfrac12(u+v)\right\|^2
        =\frac{\|w-u\|^2+\|w-v\|^2}{2}-\frac{\|u-v\|^2}{4}. \]
 
-    \item[32.] Suppose that $E$ is a subset of $V$ with the property that $u,v\in E$ implies $\tfrac12(u+v)\in E$. Let $w\in V$. Show that there is at most one point in $E$ that is closest to $w$. In other words, show that there is at most one $u\in E$ such that
-    \[ \|w-u\|\le \|w-x\| \]
-    for all $x\in E$.
 
-    \item[33.] Suppose $f,g$ are differentiable functions from $\R$ to $\R^n$.
-    \begin{enumerate}
-        \item[(a)] Show that
-        \[ \langle f(t),g(t)\rangle'=\langle f'(t),g(t)\rangle+\langle f(t),g'(t)\rangle. \]
-        \item[(b)] Suppose $c$ is a positive number and $\|f(t)\|=c$ for every $t\in\R$. Show that $\langle f'(t),f(t)\rangle=0$ for every $t\in\R$.
-        \item[(c)] Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a sphere in $\R^n$ centered at the origin.
-    \end{enumerate}
-    A function $f\colon\R\to\R^n$ is called differentiable if there exist differentiable functions $f_1,\ldots,f_n$ from $\R$ to $\R$ such that $f(t)=(f_1(t),\ldots,f_n(t))$ for each $t\in\R$. Furthermore, for each $t\in\R$, the derivative $f'(t)\in\R^n$ is defined by $f'(t)=(f_1'(t),\ldots,f_n'(t))$.
+    \begin{proof}
+        By the parallelogram equality, 
+
+        $$
+        \begin{aligned}
+            2\left(\lVert w - \frac{1}{2}(u + v) \rVert ^{2} + \lVert \frac{1}{2}(u - v) \rVert ^{2}\right) & = \lVert w - v \rVert ^{2} + \lVert w - u \rVert ^{2} \\
+            \lVert w - \frac{1}{2}(u + v) \rVert ^{2} & = \frac{\lVert w - v \rVert ^{2} + \lVert w - u \rVert ^{2}}{2} - \frac{\lVert u - v \rVert ^{2}}{4}
+        \end{aligned}
+        $$
+        as desired. 
+    \end{proof}
 
     \item[34.] Use inner products to prove Apollonius's identity: In a triangle with sides of length $a$, $b$, and $c$, let $d$ be the length of the line segment from the midpoint of the side of length $c$ to the opposite vertex. Then
     \[ a^2+b^2=\tfrac12 c^2+2d^2. \]
 
-    \item[35.] Fix a positive integer $n$. The \emph{Laplacian} $\Delta p$ of a twice differentiable real-valued function $p$ on $\R^n$ is the function on $\R^n$ defined by
-    \[ \Delta p=\frac{\partial^2 p}{\partial x_1^2}+\cdots+\frac{\partial^2 p}{\partial x_n^2}. \]
-    The function $p$ is called \emph{harmonic} if $\Delta p=0$.
-    \par A polynomial on $\R^n$ is a linear combination (with coefficients in $\R$) of functions of the form
-    \[ x_1^{m_1}\cdots x_n^{m_n}, \]
-    where $m_1,\ldots,m_n$ are nonnegative integers.
-    \par Suppose $q$ is a polynomial on $\R^n$. Prove that there exists a harmonic polynomial $p$ on $\R^n$ such that $p(x)=q(x)$ for every $x\in\R^n$ with $\|x\|=1$.
-    \par The only fact about harmonic functions that you need for this exercise is that if $p$ is a harmonic function on $\R^n$ and $p(x)=0$ for all $x\in\R^n$ with $\|x\|=1$, then $p=0$.
-    \par \emph{Hint:} A reasonable guess is that the desired harmonic polynomial $p$ is of the form $q+(1-\|x\|^2)r$ for some polynomial $r$. Prove that there is a polynomial $r$ on $\R^n$ such that $q+(1-\|x\|^2)r$ is harmonic by defining an operator $T$ on a suitable vector space by
-    \[ Tr=\Delta\bigl((1-\|x\|^2)r\bigr) \]
-    and then showing that $T$ is injective and hence surjective.
+    \begin{proof}
+        Let the point where the segments of length $a, b, d$ meet be the origin. Then let $u$ be vector pointing from the origin to the end of segment $a$ and $v$ by the vector pointing from the origin to the end of segment $b$. Then, we can see the following: 
+
+        $$
+        \begin{aligned}
+            \lVert u \rVert & = a \\
+            \lVert v \rVert & = b \\
+            \lVert v - u \rVert & =  c \\
+            \lVert \frac{u + v}{2} \rVert & =d 
+        \end{aligned}
+        $$
+
+        Then, from the parallelogram equality we have 
+
+        $$
+        \begin{aligned}
+            2(\lVert u \rVert^{2}  + \lVert v \rVert^{2} ) & = \lVert u + v \rVert^{2} + \lVert u - v \rVert^{2} \\
+            \lVert u \rVert^{2} + \lVert v \rVert^{2} & = \frac{1}{2}\lVert u - v \rVert^{2} + 2\lVert \frac{u + v}{2} \rVert ^{2} \\
+            a^{2} + b^{2} & = \frac{1}{2}c^{2} + 2d^{2}
+        \end{aligned}
+        $$
+    \end{proof}
+
 \end{enumerate}
 
